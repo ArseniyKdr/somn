@@ -22,6 +22,8 @@ Somn uses the built-in accelerometer to track sleep stages overnight. You do not
 wearable. It scores sleep with age-calibrated algorithms, adjusts for your biological
 profile, and keeps every byte of data on your device.
 
+[Русская версия и установка](README.ru.md)
+
 ---
 
 ## Screenshots

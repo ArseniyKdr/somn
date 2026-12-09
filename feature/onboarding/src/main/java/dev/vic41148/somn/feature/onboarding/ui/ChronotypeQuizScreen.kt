@@ -112,13 +112,13 @@ fun ChronotypeQuizScreen(
             .verticalScroll(rememberScrollState())
     ) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back".localized())
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Your chronotype",
+            text = "Your chronotype".localized(),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
@@ -126,8 +126,8 @@ fun ChronotypeQuizScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Your circadian genes set your chronotype. It is not a lifestyle choice. " +
-                "We will score your consistency against your natural pattern, not a universal ideal.",
+            text = ("Your circadian genes set your chronotype. It is not a lifestyle choice. " +
+                "We will score your consistency against your natural pattern, not a universal ideal.").localized(),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -136,7 +136,7 @@ fun ChronotypeQuizScreen(
 
         meqQuestions.forEachIndexed { qIndex, question ->
             Text(
-                text = "${qIndex + 1}. ${question.question}",
+                text = "${qIndex + 1}. ${question.question.localized()}",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(bottom = 8.dp)
@@ -160,7 +160,7 @@ fun ChronotypeQuizScreen(
                     )
                 ) {
                     Text(
-                        text = option.text,
+                        text = option.text.localized(),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(16.dp)
                     )
@@ -188,7 +188,7 @@ fun ChronotypeQuizScreen(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "We will calibrate your sleep targets and the consistency scoring to match.",
+                        text = "We will calibrate your sleep targets and the consistency scoring to match.".localized(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -203,13 +203,13 @@ fun ChronotypeQuizScreen(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             TextButton(onClick = onNext) {
-                Text("Skip")
+                Text("Skip".localized())
             }
             Button(
                 onClick = onNext,
                 enabled = answers.size == meqQuestions.size
             ) {
-                Text("Continue")
+                Text("Continue".localized())
             }
         }
 

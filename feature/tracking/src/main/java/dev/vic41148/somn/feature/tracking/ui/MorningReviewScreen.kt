@@ -96,7 +96,7 @@ fun MorningReviewScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Good Morning!",
+            text = "Good Morning!".localized(),
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold
         )
@@ -106,11 +106,11 @@ fun MorningReviewScreen(
         // Incomplete-night banner (REL-02): tracking stopped early, e.g. app/service was killed
         if (session.isPartial) {
             SleepCard(
-                title = "Incomplete Night",
+                title = "Incomplete Night".localized(),
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 Text(
-                    text = "Tracking stopped early. This session may be missing data from later in the night.",
+                    text = "Tracking stopped early. This session may be missing data from later in the night.".localized(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
@@ -121,7 +121,7 @@ fun MorningReviewScreen(
         // Oversleep banner (SESS-03)
         if (session.isOversleep) {
             SleepCard(
-                title = "Oversleep Detected",
+                title = "Oversleep Detected".localized(),
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 Text(
@@ -182,7 +182,7 @@ fun MorningReviewScreen(
         // Sickness Flag Card
         if (session.coughEventCount >= 3) {
             SleepCard(
-                title = "Health Alert",
+                title = "Health Alert".localized(),
                 containerColor = MaterialTheme.colorScheme.errorContainer
             ) {
                 Row(
@@ -198,13 +198,13 @@ fun MorningReviewScreen(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
-                            text = "Unusual breathing patterns detected",
+                            text = "Unusual breathing patterns detected".localized(),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Text(
-                            text = "We noticed frequent coughing during the night. Monitor your symptoms.",
+                            text = "We noticed frequent coughing during the night. Monitor your symptoms.".localized(),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -219,13 +219,13 @@ fun MorningReviewScreen(
             PillRow {
                 val hours = session.sleepDurationMinutes / 60
                 val mins = session.sleepDurationMinutes % 60
-                MetricChip(label = "Duration", value = "${hours}h ${mins}m", modifier = Modifier.weight(1f).fillMaxHeight())
-                MetricChip(label = "Efficiency", value = "${session.sleepEfficiency.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
+                MetricChip(label = "Duration".localized(), value = "${hours}h ${mins}m", modifier = Modifier.weight(1f).fillMaxHeight())
+                MetricChip(label = "Efficiency".localized(), value = "${session.sleepEfficiency.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
             }
             Spacer(modifier = Modifier.height(8.dp))
             PillRow {
-                MetricChip(label = "Deep Sleep", value = "${session.deepSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
-                MetricChip(label = "Wake Events", value = "${session.wakeEvents}", modifier = Modifier.weight(1f).fillMaxHeight())
+                MetricChip(label = "Deep Sleep".localized(), value = "${session.deepSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
+                MetricChip(label = "Wake Events".localized(), value = "${session.wakeEvents}", modifier = Modifier.weight(1f).fillMaxHeight())
             }
         }
 
@@ -238,9 +238,9 @@ fun MorningReviewScreen(
                     val snoreCount = audioEvents.count { it.type == AudioEventType.SNORE }
                     val coughCount = audioEvents.count { it.type == AudioEventType.COUGH }
                     val talkCount = audioEvents.count { it.type == AudioEventType.TALK }
-                    MetricChip(label = "Snoring", value = "$snoreCount", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = "Coughs", value = "$coughCount", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = "Talking", value = "$talkCount", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = "Snoring".localized(), value = "$snoreCount", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = "Coughs".localized(), value = "$coughCount", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = "Talking".localized(), value = "$talkCount", modifier = Modifier.weight(1f).fillMaxHeight())
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -251,8 +251,8 @@ fun MorningReviewScreen(
         if (!micGranted && audioEvents.isEmpty()) {
             SleepCard(title = "Microphone off") {
                 Text(
-                    text = "Microphone access is off, so audio events, snoring and breathing " +
-                        "analysis were not recorded. Sleep stages still come from motion.",
+                    text = ("Microphone access is off, so audio events, snoring and breathing " +
+                        "analysis were not recorded. Sleep stages still come from motion.").localized(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -297,8 +297,8 @@ fun MorningReviewScreen(
             value = notes,
             onValueChange = { notes = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Notes (optional)") },
-            placeholder = { Text("How was your night?") },
+            label = { Text("Notes (optional)".localized()) },
+            placeholder = { Text("How was your night?".localized()) },
             minLines = 2,
             maxLines = 4
         )
@@ -317,7 +317,7 @@ fun MorningReviewScreen(
         ) {
             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Done", style = MaterialTheme.typography.titleMedium)
+            Text("Done".localized(), style = MaterialTheme.typography.titleMedium)
         }
 
         Spacer(modifier = Modifier.height(16.dp))

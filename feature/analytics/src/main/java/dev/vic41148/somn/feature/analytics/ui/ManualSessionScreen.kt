@@ -31,12 +31,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import dev.vic41148.somn.feature.analytics.ManualSessionViewModel
+import dev.vic41148.somn.feature.analytics.R
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -84,7 +86,7 @@ fun ManualSessionScreen(
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
-                title = { Text("Add Manual Entry") },
+                title = { Text(stringResource(R.string.add_manual_entry_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
@@ -177,7 +179,7 @@ fun ManualSessionScreen(
                     .fillMaxWidth()
                     .height(56.dp)
             ) {
-                Text("Add Session")
+                Text(stringResource(R.string.add_session))
             }
 
             Spacer(modifier = Modifier.height(16.dp))

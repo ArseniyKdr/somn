@@ -18,6 +18,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import dev.vic41148.somn.core.ui.theme.CycleFollicular
@@ -38,6 +39,7 @@ import dev.vic41148.somn.core.ui.components.TrendPoint
 import dev.vic41148.somn.feature.analytics.TrendMetric
 import dev.vic41148.somn.feature.analytics.TrendStats
 import dev.vic41148.somn.feature.analytics.TrendsViewModel
+import dev.vic41148.somn.feature.analytics.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -70,7 +72,7 @@ fun TrendsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Trends") },
+                title = { Text(stringResource(R.string.trends)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
@@ -134,7 +136,7 @@ fun TrendsScreen(
                 sessions.map { viewModel.valueFor(it, metric) }.average().toFloat()
             }
             val scaleSuffix = if (metric == TrendMetric.SCORE) " (0-100)" else ""
-            SleepCard(title = "${metric.displayName}$scaleSuffix · ${stats?.nights ?: sessions.size} nights") {
+            SleepCard(title = stringResource(R.string.trend_chart_title, metric.displayName, scaleSuffix, stats?.nights ?: sessions.size)) {
                 val points = sessions.map {
                     TrendPoint(it.startTimeMillis, viewModel.valueFor(it, metric))
                 }
@@ -193,7 +195,7 @@ fun TrendsScreen(
 
             // Contributors: what moved under the score, so a dip reads as
             // duration vs efficiency vs deep sleep without switching pills.
-            SleepCard(title = "Contributors") {
+            SleepCard(title = stringResource(R.string.contributors)) {
                 val factors = listOf(
                     TrendMetric.SCORE,
                     TrendMetric.DURATION_HOURS,
@@ -278,7 +280,7 @@ private fun TrendRangeRow(
 /** Headline numbers above the chart, the screen used to show a bare line with no values. */
 @Composable
 private fun TrendStatsCard(stats: TrendStats, metric: TrendMetric) {
-    SleepCard(title = "Now against the average") {
+    SleepCard(title = stringResource(R.string.now_against_average)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
@@ -332,7 +334,7 @@ private fun MenstrualCyclePhase.toBandColor(): Color = when (this) {
 @Composable
 private fun CyclePhaseLegend() {
     ColorLegend(
-        title = "Cycle phase",
+        title = stringResource(R.string.cycle_phase),
         entries = MenstrualCyclePhase.entries.map { phase ->
             phase.toBandColor().copy(alpha = 1f) to "${phase.displayName} · ${phase.sleepImpact}"
         }

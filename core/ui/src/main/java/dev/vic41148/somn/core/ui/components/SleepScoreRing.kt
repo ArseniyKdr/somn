@@ -22,10 +22,12 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.vic41148.somn.core.ui.theme.ScoreTier
+import dev.vic41148.somn.core.ui.R
 import dev.vic41148.somn.core.ui.theme.scoreColor
 
 /**
@@ -56,13 +58,18 @@ fun SleepScoreRing(
     LaunchedEffect(score) {
         targetProgress = score / 100f
     }
+    val scoreDescription = stringResource(
+        R.string.sleep_score_description,
+        score,
+        ScoreTier.of(score).label
+    )
 
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
             .semantics(mergeDescendants = true) {
-                contentDescription = "Sleep score $score, ${ScoreTier.of(score).label}"
+                contentDescription = scoreDescription
             }
     ) {
         Canvas(modifier = Modifier.size(size)) {

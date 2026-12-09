@@ -1,0 +1,26 @@
+<resources>
+    <string name="welcome_tagline">Первое приложение для сна, которое понимает\nваше тело, а не только время отхода ко сну.</string>
+    <string name="welcome_privacy">Мы зададим несколько вопросов, чтобы настроить приложение под вас. Ваши данные всегда остаются на устройстве.</string>
+    <string name="get_started">Начать</string>
+    <string name="all_set">Всё готово!</string>
+    <string name="personalized_tracking">Мы настроили отслеживание сна с учётом особенностей вашего организма.</string>
+    <string name="sleep_target">Цель по сну</string>
+    <string name="per_night">%1$d ч за ночь</string>
+    <string name="chronotype">Хронотип</string>
+    <string name="life_stage">Этап жизни</string>
+    <string name="adhd_mode">Режим СДВГ</string>
+    <string name="sensory_sensitive_mode">Режим повышенной чувствительности</string>
+    <string name="enabled">Включён</string>
+    <string name="start_tracking">Начать отслеживание</string>
+    <string name="back">Назад</string>
+    <string name="permissions">Разрешения</string>
+    <string name="permissions_intro">Для точного отслеживания сна нужны несколько разрешений. Все данные обрабатываются на устройстве.</string>
+    <string name="notifications">Уведомления</string>
+    <string name="notifications_description">Напоминания о сне, утренние сводки и сведения о сне</string>
+    <string name="microphone_optional">Микрофон (необязательно)</string>
+    <string name="microphone_description">Определение храпа, запись разговоров во сне и анализ дыхания. Микрофон слышит всю комнату. Если вы спите не одни, другим людям следует знать, что идёт запись.</string>
+    <string name="permission_granted">Разрешение «%1$s» предоставлено</string>
+    <string name="permission_not_granted">Разрешение «%1$s» не предоставлено</string>
+    <string name="grant_permissions">Выдать разрешения</string>
+    <string name="continue_action">Продолжить</string>
+</resources>

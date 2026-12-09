@@ -20,10 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import dev.vic41148.somn.feature.alarm.AlarmViewModel
+import dev.vic41148.somn.feature.alarm.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -128,7 +130,7 @@ fun AlarmEditScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = if (alarmId > 0) "Edit Alarm" else "New Alarm",
+                text = if (alarmId > 0) stringResource(R.string.edit_alarm) else stringResource(R.string.new_alarm),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -168,7 +170,7 @@ fun AlarmEditScreen(
 
             // Repeat Days
             Text(
-                text = "Repeat on",
+                text = stringResource(R.string.repeat_on),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.Start)
@@ -250,7 +252,7 @@ fun AlarmEditScreen(
                 value = label,
                 onValueChange = { label = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Label (optional)") },
+                label = { Text(stringResource(R.string.label_optional)) },
                 singleLine = true
             )
 
@@ -258,7 +260,7 @@ fun AlarmEditScreen(
 
             // Wake window slider
             Text(
-                text = "Smart Wake Window: ${wakeWindow.toInt()} min",
+                text = stringResource(R.string.wake_window, wakeWindow.toInt()),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -273,7 +275,7 @@ fun AlarmEditScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "The alarm will try to wake you during light sleep within this window before your set time.",
+                text = stringResource(R.string.wake_window_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -313,7 +315,7 @@ fun AlarmEditScreen(
                     },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text(if (alarmId > 0) "Update Alarm" else "Save Alarm")
+                    Text(if (alarmId > 0) stringResource(R.string.update_alarm) else stringResource(R.string.save_alarm))
                 }
             }
             }

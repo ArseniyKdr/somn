@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -72,6 +73,7 @@ import dev.vic41148.somn.core.domain.model.SleepSession
 import dev.vic41148.somn.core.domain.usecase.ReportSummary
 import dev.vic41148.somn.core.domain.usecase.formatDurationShort
 import dev.vic41148.somn.feature.analytics.AnalyticsViewModel
+import dev.vic41148.somn.feature.analytics.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -159,12 +161,12 @@ fun HistoryScreen(
                         IconButton(onClick = { viewModel.clearBulkSelection() }) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Clear"
+                                contentDescription = stringResource(R.string.clear)
                             )
                         }
                     }
                     Text(
-                        text = if (selectedIds.isNotEmpty()) "${selectedIds.size} Selected" else "History",
+                        text = if (selectedIds.isNotEmpty()) stringResource(R.string.selected_sessions, selectedIds.size) else stringResource(R.string.history),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground,
@@ -174,20 +176,20 @@ fun HistoryScreen(
                         IconButton(onClick = { viewModel.deleteSelectedSessions() }) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
-                                contentDescription = "Delete"
+                                contentDescription = stringResource(R.string.delete)
                             )
                         }
                         IconButton(onClick = { launcher.launch(null) }) {
                             Icon(
                                 imageVector = Icons.Default.FileDownload,
-                                contentDescription = "Export"
+                                contentDescription = stringResource(R.string.export)
                             )
                         }
                     } else {
                         IconButton(onClick = onAddManualSession) {
                             Icon(
                                 imageVector = Icons.Default.Add,
-                                contentDescription = "Add a manual entry"
+                                contentDescription = stringResource(R.string.add_manual_entry)
                             )
                         }
                     }
@@ -208,7 +210,7 @@ fun HistoryScreen(
                 item {
                     SummaryCard(
                         summary = report,
-                        rangeLabel = rangeLabel(rangeDays),
+                        rangeLabel = rangeLabel(rangeDays, context.resources),
                         onRingClick = onNavigateToTrends,
                         showScores = showStreaksScores
                     )
@@ -220,10 +222,10 @@ fun HistoryScreen(
             if (allSessions.isNotEmpty()) {
                 item {
                     dev.vic41148.somn.core.ui.components.ExpandablePickerCard(
-                        title = "Filter by the session type",
+                        title = stringResource(R.string.filter_session_type),
                         icon = Icons.Default.FilterList,
                         iconColor = MaterialTheme.colorScheme.primary,
-                        options = listOf("All Sessions") +
+                        options = listOf(stringResource(R.string.all_sessions)) +
                             SessionType.entries.map { it.displayName },
                         selectedIndex = if (selectedTypeFilter == null) 0
                         else SessionType.entries.indexOf(selectedTypeFilter) + 1,
@@ -245,9 +247,9 @@ fun HistoryScreen(
                     ) {
                         Text(
                             text = when {
-                                allSessions.isEmpty() -> "No sleep data yet"
-                                rangedSessions.isEmpty() -> "No sessions are in this range. Use a wider range"
-                                else -> "No ${selectedTypeFilter?.displayName} sessions yet"
+                                allSessions.isEmpty() -> stringResource(R.string.no_sleep_data)
+                                rangedSessions.isEmpty() -> stringResource(R.string.no_sessions_range)
+                                else -> stringResource(R.string.no_type_sessions, selectedTypeFilter?.displayName.orEmpty())
                             },
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -284,14 +286,14 @@ fun HistoryScreen(
                             .fillMaxWidth()
                             .clip(CircleShape)
                             .clickable(
-                                onClickLabel = if (historyExpanded) "Collapse sessions" else "Expand sessions",
+                                onClickLabel = stringResource(if (historyExpanded) R.string.collapse_sessions else R.string.expand_sessions),
                                 role = Role.Tab
                             ) { historyExpanded = !historyExpanded }
                             .padding(horizontal = 4.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Sessions (${sessions.size})",
+                            text = stringResource(R.string.sessions_count, sessions.size),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground,
@@ -327,7 +329,7 @@ fun HistoryScreen(
                         onClick = onNavigateToTrends,
                         modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
                     ) {
-                        Text("View Trends")
+                        Text(stringResource(R.string.view_trends))
                     }
                 }
                 item {
@@ -335,7 +337,7 @@ fun HistoryScreen(
                         onClick = onNavigateToCircadian,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     ) {
-                        Text("View Circadian Insights")
+                        Text(stringResource(R.string.view_circadian))
                     }
                 }
                 item {
@@ -343,7 +345,7 @@ fun HistoryScreen(
                         onClick = onNavigateToVitals,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     ) {
-                        Text("View Vitals")
+                        Text(stringResource(R.string.view_vitals))
                     }
                 }
                 item {
@@ -351,7 +353,7 @@ fun HistoryScreen(
                         onClick = onNavigateToReports,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp)
                     ) {
-                        Text("View Reports")
+                        Text(stringResource(R.string.view_reports))
                     }
                 }
                 // The floating dock overlays content (no Scaffold slot), trailing
@@ -364,11 +366,11 @@ fun HistoryScreen(
     }
 }
 
-private fun rangeLabel(days: Int?): String = when (days) {
-    7 -> "Last 7 days"
-    30 -> "Last 30 days"
-    90 -> "Last 90 days"
-    else -> "All time"
+private fun rangeLabel(days: Int?, resources: android.content.res.Resources): String = when (days) {
+    7 -> resources.getString(R.string.last_7_days)
+    30 -> resources.getString(R.string.last_30_days)
+    90 -> resources.getString(R.string.last_90_days)
+    else -> resources.getString(R.string.all_time)
 }
 
 @Composable
@@ -377,7 +379,7 @@ private fun ReportRangeRow(
     onSelect: (Int?) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val options = listOf(7 to "Week", 30 to "Month", 90 to "3 mo", null to "All")
+    val options = listOf(7 to stringResource(R.string.week), 30 to stringResource(R.string.month), 90 to stringResource(R.string.three_months), null to stringResource(R.string.all))
     val selectedIndex = options.indexOfFirst { it.first == selectedDays }.coerceAtLeast(0)
     dev.vic41148.somn.core.ui.components.SlidingPillSelector(
         options = options.map { it.second },
@@ -405,7 +407,7 @@ private fun SummaryCard(
         ) {
             if (showScores) {
             StatRing(
-                label = "Score",
+                label = stringResource(R.string.score),
                 value = "${summary.avgScore}",
                 fraction = summary.avgScore / 100f,
                 color = scoreColor(summary.avgScore),
@@ -415,7 +417,7 @@ private fun SummaryCard(
             )
             }
             StatRing(
-                label = "Sleep",
+                label = stringResource(R.string.sleep),
                 value = formatDurationShort(summary.avgDurationMinutes),
                 fraction = (summary.avgDurationMinutes / 480f).coerceIn(0f, 1f),
                 color = MaterialTheme.colorScheme.primary,
@@ -424,7 +426,7 @@ private fun SummaryCard(
                 onClick = onRingClick
             )
             StatRing(
-                label = "Efficiency",
+                label = stringResource(R.string.efficiency),
                 value = "${summary.avgEfficiencyPercent}%",
                 fraction = summary.avgEfficiencyPercent / 100f,
                 color = MaterialTheme.colorScheme.tertiary,
@@ -439,13 +441,13 @@ private fun SummaryCard(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            SummaryMiniStat(value = "${summary.nights}", label = "Nights")
+            SummaryMiniStat(value = "${summary.nights}", label = stringResource(R.string.nights))
             if (showScores) {
-                SummaryMiniStat(value = "${summary.streakNights}", label = "Night streak")
-                SummaryMiniStat(value = "${summary.bestScore}", label = "Best score")
+                SummaryMiniStat(value = "${summary.streakNights}", label = stringResource(R.string.night_streak))
+                SummaryMiniStat(value = "${summary.bestScore}", label = stringResource(R.string.best_score))
                 SummaryMiniStat(
                     value = (if (summary.scoreDelta >= 0) "+" else "") + "${summary.scoreDelta}",
-                    label = "Trend"
+                    label = stringResource(R.string.trend)
                 )
             }
         }
@@ -522,7 +524,7 @@ private fun SessionRow(
                 val hours = session.sleepDurationMinutes / 60
                 val mins = session.sleepDurationMinutes % 60
                 Text(
-                    text = "${hours}h ${mins}m • ${session.sleepEfficiency.toInt()}% efficiency",
+                    text = stringResource(R.string.session_duration_efficiency, hours, mins, session.sleepEfficiency.toInt()),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

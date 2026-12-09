@@ -66,7 +66,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "dev.vic41148.somn"
+        applicationId = providers.gradleProperty("somnApplicationId").getOrElse("dev.vic41148.somn")
         minSdk = 26
         targetSdk = 36
         versionCode = declaredVersionCode
@@ -207,6 +207,7 @@ dependencies {
 
     implementation(libs.activity.compose)
     implementation(libs.core.ktx)
+    implementation(libs.appcompat)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.navigation.compose)

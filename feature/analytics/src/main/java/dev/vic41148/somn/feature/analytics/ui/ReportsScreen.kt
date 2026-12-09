@@ -31,6 +31,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import dev.vic41148.somn.core.domain.usecase.ReportWindow
@@ -42,6 +43,7 @@ import dev.vic41148.somn.core.ui.components.PillRow
 import dev.vic41148.somn.core.ui.components.SleepCard
 import dev.vic41148.somn.core.ui.components.SlidingPillSelector
 import dev.vic41148.somn.feature.analytics.AnalyticsViewModel
+import dev.vic41148.somn.feature.analytics.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -73,10 +75,10 @@ fun ReportsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Reports") },
+                title = { Text(stringResource(R.string.reports)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
@@ -123,36 +125,36 @@ fun ReportsScreen(
                 PillRow {
                     if (showScores) {
                     MetricChip(
-                        label = "Average score",
+                        label = stringResource(R.string.average_score),
                         value = "${summary.avgScore}",
                         modifier = Modifier.weight(1f)
                     )
                     }
                     MetricChip(
-                        label = "Average sleep",
+                        label = stringResource(R.string.average_sleep),
                         value = formatDurationShort(summary.avgDurationMinutes),
                         modifier = Modifier.weight(1f)
                     )
                     MetricChip(
-                        label = "Efficiency",
+                        label = stringResource(R.string.efficiency),
                         value = "${summary.avgEfficiencyPercent}%",
                         modifier = Modifier.weight(1f)
                     )
                 }
                 PillRow {
                     MetricChip(
-                        label = "Total sleep",
+                        label = stringResource(R.string.total_sleep),
                         value = formatDurationShort(summary.totalSleepMinutes),
                         modifier = Modifier.weight(1f)
                     )
                     if (showScores) {
                     MetricChip(
-                        label = "Best night",
+                        label = stringResource(R.string.best_night),
                         value = "${summary.bestScore}",
                         modifier = Modifier.weight(1f)
                     )
                     MetricChip(
-                        label = "Trend",
+                        label = stringResource(R.string.trend),
                         value = when {
                             summary.scoreDelta > 0 -> "+${summary.scoreDelta}"
                             else -> "${summary.scoreDelta}"
@@ -240,7 +242,7 @@ fun ReportsScreen(
                             }
                         },
                         modifier = Modifier.weight(1f)
-                    ) { Text("Share PDF") }
+                    ) { Text(stringResource(R.string.share_pdf)) }
                 }
             }
             status?.let {

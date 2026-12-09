@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,6 +45,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import dev.vic41148.somn.core.domain.model.AlarmEvent
 import dev.vic41148.somn.core.domain.model.AlarmEventType
 import dev.vic41148.somn.feature.alarm.AlarmHistoryViewModel
+import dev.vic41148.somn.feature.alarm.R
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -68,10 +70,10 @@ fun AlarmHistoryScreen(
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
-                title = { Text("Alarm History") },
+                title = { Text(stringResource(R.string.alarm_history)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -79,7 +81,7 @@ fun AlarmHistoryScreen(
                         TextButton(
                             onClick = { viewModel.clearHistory() }
                         ) {
-                            Text("Clear")
+                            Text(stringResource(R.string.clear))
                         }
                     }
                 }
@@ -102,14 +104,14 @@ fun AlarmHistoryScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "No alarm events yet",
+                        text = stringResource(R.string.no_alarm_events),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Alarms that ring, get snoozed, dismissed, or missed appear here.",
+                        text = stringResource(R.string.alarm_events_explainer),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -188,7 +190,7 @@ private fun SummaryCard(missedThisWeek: Int) {
                         MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "A missed alarm never got a wake confirmation.",
+                    text = stringResource(R.string.missed_alarm_explainer),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

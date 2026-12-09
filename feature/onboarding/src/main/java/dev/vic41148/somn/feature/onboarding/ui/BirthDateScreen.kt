@@ -55,13 +55,13 @@ fun BirthDateScreen(
                 .verticalScroll(rememberScrollState())
         ) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back".localized())
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "When were you born?",
+            text = "When were you born?".localized(),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
@@ -69,8 +69,8 @@ fun BirthDateScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Your age sets the healthy sleep duration and the deep sleep targets. " +
-                "A 65-year-old needs different sleep than a 25-year-old. We calibrate for that.",
+            text = ("Your age sets the healthy sleep duration and the deep sleep targets. " +
+                "A 65-year-old needs different sleep than a 25-year-old. We calibrate for that.").localized(),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -96,7 +96,7 @@ fun BirthDateScreen(
         ) {
             Text(
                 text = selectedDate?.format(DateTimeFormatter.ofPattern("MMMM d, yyyy"))
-                    ?: "Select your birth date",
+                    ?: "Select your birth date".localized(),
                 style = MaterialTheme.typography.titleMedium
             )
         }
@@ -123,13 +123,13 @@ fun BirthDateScreen(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             TextButton(onClick = onNext) {
-                Text("Skip")
+                Text("Skip".localized())
             }
             Button(
                 onClick = onNext,
                 enabled = selectedDate != null
             ) {
-                Text("Continue")
+                Text("Continue".localized())
             }
         }
     }

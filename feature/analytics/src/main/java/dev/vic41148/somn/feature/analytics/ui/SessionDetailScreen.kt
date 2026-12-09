@@ -48,6 +48,7 @@ import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -60,6 +61,7 @@ import dev.vic41148.somn.core.ui.components.SleepScoreRing
 import dev.vic41148.somn.core.domain.model.AudioEvent
 import dev.vic41148.somn.core.domain.model.AudioEventType
 import dev.vic41148.somn.feature.analytics.AnalyticsViewModel
+import dev.vic41148.somn.feature.analytics.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -119,7 +121,7 @@ fun SessionDetailScreen(
                 title = { Text(dateFormat.format(Date(session.startTimeMillis))) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -127,7 +129,7 @@ fun SessionDetailScreen(
                         viewModel.deleteSession(session)
                         onBack()
                     }) {
-                        Icon(Icons.Default.Delete, "Delete", tint = MaterialTheme.colorScheme.error)
+                        Icon(Icons.Default.Delete, stringResource(R.string.delete), tint = MaterialTheme.colorScheme.error)
                     }
                 }
             )
@@ -155,25 +157,25 @@ fun SessionDetailScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             // Metrics, uniform 3-column grid so every stat reads at the same weight.
-            SleepCard(title = "Sleep Metrics") {
+            SleepCard(title = stringResource(R.string.sleep_metrics)) {
                 val hours = session.sleepDurationMinutes / 60
                 val mins = session.sleepDurationMinutes % 60
                 PillRow {
-                    MetricChip(label = "Duration", value = "${hours}h ${mins}m", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = "In Bed", value = "${session.timeInBedMinutes / 60}h ${session.timeInBedMinutes % 60}m", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = "Efficiency", value = "${session.sleepEfficiency.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.duration), value = "${hours}h ${mins}m", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.in_bed), value = "${session.timeInBedMinutes / 60}h ${session.timeInBedMinutes % 60}m", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.efficiency), value = "${session.sleepEfficiency.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 PillRow {
-                    MetricChip(label = "Onset", value = "${session.sleepOnsetMinutes}min", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = "Deep", value = "${session.deepSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = "REM", value = "${session.remSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.onset), value = "${session.sleepOnsetMinutes}min", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.deep), value = "${session.deepSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.rem), value = "${session.remSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 PillRow {
-                    MetricChip(label = "Light", value = "${session.lightSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = "Wakes", value = "${session.wakeEvents}", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = "Sounds", value = "${audioEvents.size}", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.light), value = "${session.lightSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.wakes), value = "${session.wakeEvents}", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.sounds), value = "${audioEvents.size}", modifier = Modifier.weight(1f).fillMaxHeight())
                 }
             }
 
@@ -181,7 +183,7 @@ fun SessionDetailScreen(
 
             // Notes
             if (session.notes.isNotBlank()) {
-                SleepCard(title = "Notes") {
+                SleepCard(title = stringResource(R.string.notes)) {
                     Text(
                         text = session.notes,
                         style = MaterialTheme.typography.bodyMedium,
@@ -195,7 +197,7 @@ fun SessionDetailScreen(
             // below the fold past the audio sections.
             if (session.moodRating > 0) {
                 val moods = listOf("", "Exhausted", "Tired", "Okay", "Good", "Great")
-                SleepCard(title = "Morning Mood") {
+                SleepCard(title = stringResource(R.string.morning_mood)) {
                     Text(
                         text = moods.getOrElse(session.moodRating) { "" },
                         style = MaterialTheme.typography.titleMedium,
@@ -215,7 +217,7 @@ fun SessionDetailScreen(
             // in Audio Events stay global.
             if (audioEvents.isNotEmpty()) {
                 ExpandablePickerCard(
-                    title = "Filter by event type",
+                    title = stringResource(R.string.filter_event_type),
                     icon = Icons.Default.FilterList,
                     iconColor = MaterialTheme.colorScheme.primary,
                     options = listOf("All") + AudioEventType.entries.map { it.label() },
@@ -234,7 +236,7 @@ fun SessionDetailScreen(
             // Audio timeline: tapping a marker selects it and plays its clip, if kept.
             if (visibleEvents.isNotEmpty()) {
                 SleepCard(
-                    title = "Audio timeline",
+                    title = stringResource(R.string.audio_timeline),
                     action = {
                         IconButton(onClick = { timelineExpanded = !timelineExpanded }) {
                             Icon(
@@ -289,14 +291,14 @@ fun SessionDetailScreen(
 
             // Audio Events Summary
             if (audioEvents.isNotEmpty()) {
-                SleepCard(title = "Audio Events") {
+                SleepCard(title = stringResource(R.string.audio_events)) {
                     PillRow {
                         val snoreCount = audioEvents.count { it.type == AudioEventType.SNORE }
                         val coughCount = audioEvents.count { it.type == AudioEventType.COUGH }
                         val talkCount = audioEvents.count { it.type == AudioEventType.TALK }
-                        MetricChip(label = "Snoring", value = "$snoreCount", modifier = Modifier.weight(1f).fillMaxHeight())
-                        MetricChip(label = "Coughs", value = "$coughCount", modifier = Modifier.weight(1f).fillMaxHeight())
-                        MetricChip(label = "Talking", value = "$talkCount", modifier = Modifier.weight(1f).fillMaxHeight())
+                        MetricChip(label = stringResource(R.string.snoring), value = "$snoreCount", modifier = Modifier.weight(1f).fillMaxHeight())
+                        MetricChip(label = stringResource(R.string.coughs), value = "$coughCount", modifier = Modifier.weight(1f).fillMaxHeight())
+                        MetricChip(label = stringResource(R.string.talking), value = "$talkCount", modifier = Modifier.weight(1f).fillMaxHeight())
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -329,7 +331,7 @@ fun SessionDetailScreen(
                     val sourceLabel = remember(vitals.sourceApp) {
                         vitals.sourceApp?.let { resolveAppLabel(context, it) }
                     }
-                    SleepCard(title = "Vitals" + (sourceLabel?.let { " · $it" } ?: "")) {
+                    SleepCard(title = stringResource(R.string.vitals) + (sourceLabel?.let { " · $it" } ?: "")) {
                         PillRow {
                             vitals.avgHeartRateBpm?.let {
                                 MetricChip(label = "Average HR", value = "${it.toInt()} bpm", modifier = Modifier.weight(1f).fillMaxHeight())
@@ -381,7 +383,7 @@ private fun SessionTagsCard(sessionId: Long, viewModel: AnalyticsViewModel) {
     val attachedIds = attached.map { it.id }.toSet()
     var tagsExpanded by remember { mutableStateOf(false) }
     SleepCard(
-        title = "Tags",
+        title = stringResource(R.string.tags),
         action = {
             IconButton(onClick = { tagsExpanded = !tagsExpanded }) {
                 Icon(
