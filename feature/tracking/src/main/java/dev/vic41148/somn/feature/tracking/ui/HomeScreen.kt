@@ -66,6 +66,7 @@ import dev.vic41148.somn.core.domain.usecase.assessReadiness
 import dev.vic41148.somn.core.domain.usecase.buildOutlook
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import dev.vic41148.somn.core.ui.localization.formatClock
 import dev.vic41148.somn.feature.tracking.R
 import dev.vic41148.somn.core.domain.usecase.summarizeSessions
 import dev.vic41148.somn.core.domain.usecase.weeklyRhythm
@@ -642,6 +643,7 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(16.dp))
         if (nextAlarmToday != null) {
             val (alarm, isToday) = nextAlarmToday
+            val alarmTime = formatClock(alarm.hour, alarm.minute, locale)
             SleepCard(
                 title = "Smart Alarm".localized(),
                 modifier = Modifier.clickable { onNavigateToAlarms() }
@@ -653,14 +655,18 @@ fun HomeScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "${if (isToday) "Today".localized() else "Tomorrow".localized()} · ${alarm.timeFormatted}",
+                            text = "${if (isToday) "Today".localized() else "Tomorrow".localized()} · $alarmTime",
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold
                         )
                         val windowStart =
                             (alarm.hour * 60 + alarm.minute - alarm.wakeWindowMinutes + 1440) % 1440
                         Text(
-                            text = stringResource(R.string.tracking_home_alarm_window, formatClock(windowStart), alarm.timeFormatted) +
+                            text = stringResource(
+                                R.string.tracking_home_alarm_window,
+                                formatClock(windowStart / 60, windowStart % 60, locale),
+                                alarmTime
+                            ) +
                                 if (alarm.label.isNotBlank()) " · ${alarm.label}" else "",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -703,14 +709,6 @@ private fun scoreTone(score: Int): String = when {
     score >= 60 -> stringResource(R.string.tracking_home_tone_solid)
     score >= 40 -> stringResource(R.string.tracking_home_tone_steady)
     else -> stringResource(R.string.tracking_home_tone_recovering)
-}
-
-/** "6:45 AM" from minutes-since-midnight, wraps past midnight. */
-private fun formatClock(totalMinutes: Int): String {
-    val wrapped = ((totalMinutes % 1440) + 1440) % 1440
-    val h24 = wrapped / 60
-    val h = if (h24 % 12 == 0) 12 else h24 % 12
-    return "%d:%02d %s".format(h, wrapped % 60, if (h24 < 12) "AM" else "PM")
 }
 
 /**

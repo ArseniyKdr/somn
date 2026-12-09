@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -44,12 +45,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import dev.vic41148.somn.core.domain.model.AlarmEvent
 import dev.vic41148.somn.core.domain.model.AlarmEventType
+import dev.vic41148.somn.core.ui.localization.formatClock
 import dev.vic41148.somn.feature.alarm.AlarmHistoryViewModel
 import dev.vic41148.somn.feature.alarm.R
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /**
  * History of alarm lifecycle events (rang / snoozed / dismissed / confirmed-awake / missed).
@@ -201,6 +204,7 @@ private fun SummaryCard(missedThisWeek: Int) {
 
 @Composable
 private fun AlarmEventRow(event: AlarmEvent) {
+    val locale = LocalConfiguration.current.locales[0]
     val icon: ImageVector
     val tint: Color
     when (event.type) {
@@ -242,7 +246,7 @@ private fun AlarmEventRow(event: AlarmEvent) {
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (event.label.isNotBlank()) event.label else event.timeFormatted,
+                    text = if (event.label.isNotBlank()) event.label else formatClock(event.hour, event.minute, locale),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -260,7 +264,7 @@ private fun AlarmEventRow(event: AlarmEvent) {
                 }
             }
             Text(
-                text = event.timestampMillis.toTimeLabel(),
+                text = event.timestampMillis.toTimeLabel(locale),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -271,9 +275,10 @@ private fun AlarmEventRow(event: AlarmEvent) {
 private fun Long.toLocalDate(): LocalDate =
     Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate()
 
-private fun Long.toTimeLabel(): String =
-    Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault())
-        .format(DateTimeFormatter.ofPattern("h:mm a"))
+private fun Long.toTimeLabel(locale: Locale): String {
+    val time = Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalTime()
+    return formatClock(time.hour, time.minute, locale)
+}
 
 private fun LocalDate.headerLabel(): String {
     val today = LocalDate.now()

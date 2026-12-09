@@ -20,12 +20,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import dev.vic41148.somn.feature.alarm.AlarmViewModel
 import dev.vic41148.somn.feature.alarm.R
+import android.text.format.DateFormat
+import androidx.compose.ui.platform.LocalContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,7 +66,12 @@ fun AlarmEditScreen(
         // drawing until the screen reopens. Rebuild the picker with a fresh state (and a
         // fresh needle animation) whenever AM/PM flips and no finger is down, the policy
         // lives in AlarmTimePickerState.kt and is unit-tested.
-        val initialPickerState = rememberTimePickerState(initialHour = 7, initialMinute = 0)
+        val initialPickerState = rememberTimePickerState(
+            initialHour = 7,
+            initialMinute = 0,
+            is24Hour = LocalConfiguration.current.locales[0].language == "ru" ||
+                DateFormat.is24HourFormat(LocalContext.current)
+        )
         var timePickerState by remember { mutableStateOf<TimePickerState>(initialPickerState) }
         var activePointers by remember { mutableIntStateOf(0) }
         var lastNoon by remember { mutableStateOf(if (timePickerState.hour >= 12) 1 else 0) }

@@ -33,10 +33,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import dev.vic41148.somn.core.domain.model.Alarm
+import dev.vic41148.somn.core.ui.localization.formatClock
 import dev.vic41148.somn.feature.alarm.AlarmViewModel
 import dev.vic41148.somn.feature.alarm.R
 
@@ -155,7 +157,7 @@ fun AlarmListScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = alarm.timeFormatted,
+                                    text = formatClock(alarm.hour, alarm.minute, LocalConfiguration.current.locales[0]),
                                     style = MaterialTheme.typography.headlineMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = if (alarm.isEnabled)

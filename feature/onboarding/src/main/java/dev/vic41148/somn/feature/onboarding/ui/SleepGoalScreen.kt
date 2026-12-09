@@ -19,11 +19,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.vic41148.somn.feature.onboarding.R
 
 @Composable
 fun SleepGoalScreen(
@@ -55,7 +57,7 @@ fun SleepGoalScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Sleep goal".localized(),
+            text = stringResource(R.string.sleep_goal),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
@@ -63,8 +65,7 @@ fun SleepGoalScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "We recommend ${recommendedHours.format()} hours for your age. " +
-                "You can adjust this target. We will track your sleep debt against this target.",
+            text = stringResource(R.string.sleep_goal_description, formatSleepDuration(recommendedHours)),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -75,7 +76,11 @@ fun SleepGoalScreen(
         val hours = targetHours.toInt()
         val minutes = ((targetHours - hours) * 60).toInt()
         Text(
-            text = "${hours}h ${if (minutes > 0) "${minutes}m" else ""}",
+            text = if (minutes > 0) {
+                stringResource(R.string.sleep_duration_hours_minutes, hours, minutes)
+            } else {
+                stringResource(R.string.sleep_duration_hours, hours)
+            },
             style = MaterialTheme.typography.displayMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
@@ -130,10 +135,15 @@ fun SleepGoalScreen(
     }
 }
 
-private fun Float.format(): String {
-    val h = this.toInt()
-    val m = ((this - h) * 60).toInt()
-    return if (m > 0) "${h}h ${m}m" else "${h}"
+@Composable
+private fun formatSleepDuration(value: Float): String {
+    val hours = value.toInt()
+    val minutes = ((value - hours) * 60).toInt()
+    return if (minutes > 0) {
+        stringResource(R.string.sleep_duration_hours_minutes, hours, minutes)
+    } else {
+        stringResource(R.string.sleep_duration_hours, hours)
+    }
 }
 
 private fun roundToHalf(value: Float): Float {

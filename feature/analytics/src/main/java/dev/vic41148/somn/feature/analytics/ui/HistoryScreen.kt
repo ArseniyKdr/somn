@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -82,9 +83,6 @@ import kotlin.math.roundToInt
 // Shared across all SessionRow instances (LazyColumn runs single-threaded on the main thread).
 // The previous code constructed these fresh on every row recomposition, which allocated a locale-symbol
 // table lookup per row per scroll frame.
-private val historyDateFormat = SimpleDateFormat("EEE, MMM d", Locale.getDefault())
-private val historyTimeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
-
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen(
@@ -113,6 +111,11 @@ fun HistoryScreen(
     val exportStatus by viewModel.exportStatus.collectAsState()
 
     val context = androidx.compose.ui.platform.LocalContext.current
+    val locale = LocalConfiguration.current.locales[0]
+    val historyDateFormat = remember(locale) { SimpleDateFormat("EEE, MMM d", locale) }
+    val historyTimeFormat = remember(locale) {
+        SimpleDateFormat(if (locale.language == "ru") "HH:mm" else "h:mm a", locale)
+    }
 
     // SAF File Picker Launcher
     val launcher = androidx.activity.compose.rememberLauncherForActivityResult(
@@ -312,6 +315,8 @@ fun HistoryScreen(
                         val isSelected = selectedIds.contains(session.id)
                         SessionRow(
                             session = session,
+                            dateFormat = historyDateFormat,
+                            timeFormat = historyTimeFormat,
                             isSelected = isSelected,
                             onLongClick = { viewModel.toggleSelection(session.id) },
                             onClick = {
@@ -475,6 +480,8 @@ private fun SummaryMiniStat(value: String, label: String) {
 @Composable
 private fun SessionRow(
     session: SleepSession,
+    dateFormat: SimpleDateFormat,
+    timeFormat: SimpleDateFormat,
     isSelected: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit
@@ -504,7 +511,7 @@ private fun SessionRow(
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = historyDateFormat.format(Date(session.startTimeMillis)),
+                        text = dateFormat.format(Date(session.startTimeMillis)),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -517,7 +524,7 @@ private fun SessionRow(
                     }
                 }
                 Text(
-                    text = "${historyTimeFormat.format(Date(session.startTimeMillis))} → ${historyTimeFormat.format(Date(session.endTimeMillis))}",
+                    text = "${timeFormat.format(Date(session.startTimeMillis))} → ${timeFormat.format(Date(session.endTimeMillis))}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

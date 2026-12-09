@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.intl.Locale
 import dev.vic41148.somn.core.domain.model.Chronotype
 import dev.vic41148.somn.feature.onboarding.OnboardingViewModel
 import dev.vic41148.somn.feature.onboarding.R
@@ -34,6 +35,10 @@ fun OnboardingCompleteScreen(
     isSaving: Boolean,
     onComplete: () -> Unit
 ) {
+    val targetHours = java.text.NumberFormat.getNumberInstance(Locale.current.platformLocale).apply {
+        maximumFractionDigits = 1
+        minimumFractionDigits = 0
+    }.format(state.targetSleepHours)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -72,7 +77,7 @@ fun OnboardingCompleteScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                ProfileRow(stringResource(R.string.sleep_target), stringResource(R.string.per_night, state.targetSleepHours))
+                ProfileRow(stringResource(R.string.sleep_target), stringResource(R.string.per_night, targetHours))
 
                 if (state.chronotype != Chronotype.UNKNOWN) {
                     ProfileRow(stringResource(R.string.chronotype), state.chronotype.displayName)

@@ -48,6 +48,7 @@ import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -89,8 +90,11 @@ fun SessionDetailScreen(
         value = viewModel.getExternalVitals(sessionId)
     }
 
-    val dateFormat = SimpleDateFormat("EEEE, MMM d, yyyy", Locale.getDefault())
-    val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
+    val locale = LocalConfiguration.current.locales[0]
+    val dateFormat = remember(locale) { SimpleDateFormat("EEEE, MMM d, yyyy", locale) }
+    val timeFormat = remember(locale) {
+        SimpleDateFormat(if (locale.language == "ru") "HH:mm" else "h:mm a", locale)
+    }
     val context = LocalContext.current
 
     // Sleep-talk clips live here: no screenshots, no recordings, no switcher thumbnail.
