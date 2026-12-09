@@ -55,6 +55,18 @@ require(declaredVersionCode == derivedVersionCode) {
     "version.properties versionCode=$declaredVersionCode does not match the value derived from " +
         "versionName '$derivedVersionName' ($derivedVersionCode)"
 }
+val upstreamApplicationId = "dev.vic41148.somn"
+val somnApplicationId = providers.gradleProperty("somnApplicationId").getOrElse(upstreamApplicationId)
+val releaseVersionCode = if (somnApplicationId == "io.github.arseniykdr.somn") {
+    val translationCode = versionProperties.getProperty("translationVersionCode")?.trim()?.toIntOrNull()
+        ?: error("version.properties must define a numeric translationVersionCode")
+    require(translationCode >= declaredVersionCode) {
+        "translationVersionCode must be at least the upstream versionCode"
+    }
+    translationCode
+} else {
+    declaredVersionCode
+}
 
 // Nightly signing material comes from the environment only (CI secrets). There is deliberately no
 // properties-file fallback and no access to keystore.properties: the nightly key must never be the
@@ -66,10 +78,10 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = providers.gradleProperty("somnApplicationId").getOrElse("dev.vic41148.somn")
+        applicationId = somnApplicationId
         minSdk = 26
         targetSdk = 36
-        versionCode = declaredVersionCode
+        versionCode = releaseVersionCode
         versionName = derivedVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

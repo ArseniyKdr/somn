@@ -4,6 +4,10 @@
 
 <h1 align="center">Somn</h1>
 
+**Russian translation fork of Somn.** This fork focuses on Russian localization and an English/Russian language selector. The displayed app version follows the latest stable upstream release, currently **0.2.2**.
+
+[Русская версия и APK](README.ru.md) · [Релизы форка](https://github.com/ArseniyKdr/somn/releases) · [Оригинальный Somn](https://github.com/Vic-41148/somn)
+
 <p align="center">
   <strong>A privacy-first, open-source sleep tracker for Android.</strong>
 </p>
@@ -21,8 +25,6 @@
 Somn uses the built-in accelerometer to track sleep stages overnight. You do not need a
 wearable. It scores sleep with age-calibrated algorithms, adjusts for your biological
 profile, and keeps every byte of data on your device.
-
-[Русская версия и установка](README.ru.md)
 
 ---
 
