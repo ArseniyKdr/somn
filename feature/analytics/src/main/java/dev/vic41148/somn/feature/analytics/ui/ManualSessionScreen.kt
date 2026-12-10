@@ -104,7 +104,7 @@ fun ManualSessionScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Add a missed night",
+                text = "Add a missed night".localized(),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -112,9 +112,9 @@ fun ManualSessionScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "You forgot to start tracking. Enter the best times you remember. " +
+                text = ("You forgot to start tracking. Enter the best times you remember. " +
                     "The app stores only the bed and wake times. It has no sensor data. " +
-                    "It estimates the score from duration alone.",
+                    "It estimates the score from duration alone.").localized(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -123,7 +123,7 @@ fun ManualSessionScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             Text(
-                text = "Bed time",
+                text = "Bed time".localized(),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -138,7 +138,7 @@ fun ManualSessionScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "Wake time",
+                text = "Wake time".localized(),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -153,7 +153,7 @@ fun ManualSessionScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = when {
+                text = (when {
                     isValid -> "Duration: ${durationMinutes / 60}h ${durationMinutes % 60}m"
                     wakeMillis > System.currentTimeMillis() ->
                         "Wake time cannot be in the future."
@@ -161,7 +161,7 @@ fun ManualSessionScreen(
                         "Wake time must be at least 15 minutes after the bed time."
                     else ->
                         "A manual night cannot be longer than 24 hours."
-                },
+                }).localized(),
                 style = MaterialTheme.typography.titleMedium,
                 color = if (isValid) {
                     MaterialTheme.colorScheme.primary
@@ -185,7 +185,7 @@ fun ManualSessionScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "The night appears in History and Trends like any other session.",
+                text = "The night appears in History and Trends like any other session.".localized(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center

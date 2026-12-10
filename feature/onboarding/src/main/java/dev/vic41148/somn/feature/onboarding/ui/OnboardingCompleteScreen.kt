@@ -80,12 +80,12 @@ fun OnboardingCompleteScreen(
                 ProfileRow(stringResource(R.string.sleep_target), stringResource(R.string.per_night, targetHours))
 
                 if (state.chronotype != Chronotype.UNKNOWN) {
-                    ProfileRow(stringResource(R.string.chronotype), state.chronotype.displayName)
+                    ProfileRow(stringResource(R.string.chronotype), chronotypeName(state.chronotype))
                 }
 
                 if (state.biologicalSex != dev.vic41148.somn.core.domain.model.BiologicalSex.NOT_SPECIFIED) {
                     if (state.lifeStage != dev.vic41148.somn.core.domain.model.LifeStage.DEFAULT) {
-                        ProfileRow(stringResource(R.string.life_stage), state.lifeStage.displayName)
+                        ProfileRow(stringResource(R.string.life_stage), state.lifeStage.displayName.localized())
                     }
                 }
 

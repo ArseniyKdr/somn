@@ -205,7 +205,9 @@ fun LifeStageScreen(
                             horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = "${trimester}${if (trimester == 1) "st" else if (trimester == 2) "nd" else "rd"}",
+                                // Plain numerals: English ordinal suffixes ("1st", "2nd")
+                                // have no Russian equivalent and looked broken in RU.
+                                text = "$trimester",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )

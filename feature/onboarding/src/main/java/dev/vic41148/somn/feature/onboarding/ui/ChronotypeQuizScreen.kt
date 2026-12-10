@@ -185,7 +185,10 @@ fun ChronotypeQuizScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = stringResource(R.string.chronotype_result, chronotypeName(chronotype)),
+                        text = stringResource(
+                            R.string.chronotype_result,
+                            chronotypeName(chronotype).lowercaseFirst()
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -221,7 +224,7 @@ fun ChronotypeQuizScreen(
 }
 
 @Composable
-private fun chronotypeName(chronotype: Chronotype): String = when (chronotype) {
+internal fun chronotypeName(chronotype: Chronotype): String = when (chronotype) {
     Chronotype.DEFINITE_MORNING -> stringResource(R.string.chronotype_definite_morning)
     Chronotype.MODERATE_MORNING -> stringResource(R.string.chronotype_moderate_morning)
     Chronotype.INTERMEDIATE -> stringResource(R.string.chronotype_intermediate)

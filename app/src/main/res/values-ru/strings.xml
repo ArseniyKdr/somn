@@ -6,7 +6,7 @@
     <string name="widget_no_data">Пока нет данных о сне</string>
     <!-- Tracking toggle widget (RemoteViews placeholders + picker description). -->
     <string name="widget_toggle_idle">Сон</string>
-    <string name="widget_toggle_hint_idle">Нажмите, чтобы начать отслеживание</string>
+    <string name="widget_toggle_hint_idle">Нажмите, чтобы начать</string>
     <string name="widget_toggle_desc">Запускает отслеживание сна или открывает текущую запись</string>
     <!-- Daily and weekly stats widgets. -->
     <string name="widget_daily_title">Прошлая ночь</string>
@@ -31,8 +31,8 @@
     <string name="widget_tomorrow">Завтра</string>
     <string name="widget_daily_legend">Глубокий %1$d%% · БДГ %2$d%%</string>
     <string name="widget_weekly_average">В среднем %1$s</string>
-    <string name="widget_weekly_count">Записано ночей: %1$d</string>
-    <string name="widget_weekly_best">Лучшая оценка: %1$d</string>
+    <string name="widget_weekly_count">Ночей: %1$d</string>
+    <string name="widget_weekly_best">Лучшая: %1$d</string>
     <string name="widget_ahead">С запасом</string>
     <string name="widget_behind">Не хватает сна</string>
     <string name="widget_none">Нет</string>
@@ -50,6 +50,6 @@
     <string name="widget_preview_debt">3 ч 20 мин · Не хватает сна</string>
     <string name="widget_preview_tip">Поспите сегодня на 30 минут дольше.</string>
     <string name="widget_preview_weekly">В среднем 6 ч 58 мин</string>
-    <string name="widget_preview_count">Записано ночей: 6</string>
-    <string name="widget_preview_best">Лучшая оценка: 88</string>
+    <string name="widget_preview_count">Ночей: 6</string>
+    <string name="widget_preview_best">Лучшая: 88</string>
 </resources>

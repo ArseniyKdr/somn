@@ -17,7 +17,7 @@
     <string name="notification_weekly_trend_great">Great week of showing up.</string>
     <string name="notification_weekly_trend_steady">Steady week.</string>
     <string name="notification_weekly_trend_recovering">Recovering week. Logging matters more than scores.</string>
-    <string name="notification_weekly_summary">%1$d nights tracked | Avg score: %2$d | Avg duration: %3$dh %4$dm | Avg efficiency: %5$d%%\n%6$s</string>
+    <string name="notification_weekly_summary">%1$d nights tracked\nAverage score: %2$d\nAverage duration: %3$dh %4$dm\nAverage efficiency: %5$d%%\n%6$s</string>
     <string name="notification_wind_down_title">Time to wind down 🌙</string>
     <string name="notification_wind_down_with_time">Your usual bedtime is around %1$s. Screens off, lights low, a short wind-down beats scrolling.</string>
     <string name="notification_wind_down">Screens off, lights low. A short wind-down now beats scrolling.</string>

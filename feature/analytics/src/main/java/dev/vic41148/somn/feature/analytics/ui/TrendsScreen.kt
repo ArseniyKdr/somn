@@ -90,7 +90,7 @@ fun TrendsScreen(
         ) {
             if (sessions.size < 2) {
                 Text(
-                    text = "Track a few more nights to see trends over time.",
+                    text = "Track a few more nights to see trends over time.".localized(),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -112,7 +112,7 @@ fun TrendsScreen(
             // Metric selector pill (DATA-03): the standardized sliding pill,
 // same as the History range bar.
             SlidingPillSelector(
-                options = metricOptions.map { it.displayName },
+                options = metricOptions.map { it.displayName.localized() },
                 selectedIndex = metricOptions.indexOf(metric).coerceAtLeast(0),
                 onSelect = { viewModel.selectMetric(metricOptions[it]) }
             )
@@ -136,7 +136,7 @@ fun TrendsScreen(
                 sessions.map { viewModel.valueFor(it, metric) }.average().toFloat()
             }
             val scaleSuffix = if (metric == TrendMetric.SCORE) " (0-100)" else ""
-            SleepCard(title = stringResource(R.string.trend_chart_title, metric.displayName, scaleSuffix, stats?.nights ?: sessions.size)) {
+            SleepCard(title = stringResource(R.string.trend_chart_title, metric.displayName.localized(), scaleSuffix, stats?.nights ?: sessions.size)) {
                 val points = sessions.map {
                     TrendPoint(it.startTimeMillis, viewModel.valueFor(it, metric))
                 }
@@ -145,7 +145,7 @@ fun TrendsScreen(
                         startMillis = run.startMillis,
                         endMillis = run.endMillis,
                         color = run.phase.toBandColor(),
-                        label = run.phase.displayName
+                        label = run.phase.displayName.localized()
                     )
                 } + if (metric == TrendMetric.DEEP_PERCENT && deepTarget != null) {
                     // Age-calibrated deep-sleep window, the same target±5% band that
@@ -155,7 +155,7 @@ fun TrendsScreen(
                             startMillis = 0L,
                             endMillis = 0L,
                             color = ScoreGood.copy(alpha = 0.30f),
-                            label = "Target",
+                            label = "Target".localized(),
                             valueRange = (deepTarget - 5f)..(deepTarget + 5f)
                         )
                     )
@@ -182,7 +182,7 @@ fun TrendsScreen(
                 )
                 if (metric == TrendMetric.DEEP_PERCENT && deepTarget != null) {
                     Text(
-                        text = "The shaded band shows your deep sleep target for your age (${"%.0f".format(deepTarget)}% ± 5).",
+                        text = stringResource(R.string.deep_band_note, "%.0f".format(deepTarget)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp)
@@ -210,7 +210,7 @@ fun TrendsScreen(
                         row.forEach { metric ->
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = metric.displayName,
+                                    text = metric.displayName.localized(),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -285,9 +285,9 @@ private fun TrendStatsCard(stats: TrendStats, metric: TrendMetric) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            TrendMiniStat(value = stats.current, label = "Latest")
-            TrendMiniStat(value = stats.average, label = "Average")
-            TrendMiniStat(value = stats.best, label = "Best")
+            TrendMiniStat(value = stats.current, label = "Latest".localized())
+            TrendMiniStat(value = stats.average, label = "Average".localized())
+            TrendMiniStat(value = stats.best, label = "Best".localized())
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     text = stats.delta,
@@ -297,7 +297,7 @@ private fun TrendStatsCard(stats: TrendStats, metric: TrendMetric) {
                     else MaterialTheme.colorScheme.error
                 )
                 Text(
-                    text = "Change",
+                    text = "Change".localized(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -336,7 +336,8 @@ private fun CyclePhaseLegend() {
     ColorLegend(
         title = stringResource(R.string.cycle_phase),
         entries = MenstrualCyclePhase.entries.map { phase ->
-            phase.toBandColor().copy(alpha = 1f) to "${phase.displayName} · ${phase.sleepImpact}"
+            phase.toBandColor().copy(alpha = 1f) to
+                "${phase.displayName.localized()} · ${phase.sleepImpact.localized()}"
         }
     )
 }

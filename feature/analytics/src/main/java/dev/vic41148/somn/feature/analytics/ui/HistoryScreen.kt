@@ -66,6 +66,7 @@ import androidx.compose.material3.*
 import androidx.hilt.navigation.compose.hiltViewModel
 import dev.vic41148.somn.core.domain.model.SessionType
 import dev.vic41148.somn.core.ui.components.ColorLegendItem
+import dev.vic41148.somn.core.ui.components.localizedLabel
 import dev.vic41148.somn.core.ui.components.SleepCard
 import dev.vic41148.somn.core.ui.components.StatRing
 import dev.vic41148.somn.core.ui.theme.ScoreTier
@@ -229,7 +230,7 @@ fun HistoryScreen(
                         icon = Icons.Default.FilterList,
                         iconColor = MaterialTheme.colorScheme.primary,
                         options = listOf(stringResource(R.string.all_sessions)) +
-                            SessionType.entries.map { it.displayName },
+                            SessionType.entries.map { it.displayName.localized() },
                         selectedIndex = if (selectedTypeFilter == null) 0
                         else SessionType.entries.indexOf(selectedTypeFilter) + 1,
                         onSelect = {
@@ -252,7 +253,7 @@ fun HistoryScreen(
                             text = when {
                                 allSessions.isEmpty() -> stringResource(R.string.no_sleep_data)
                                 rangedSessions.isEmpty() -> stringResource(R.string.no_sessions_range)
-                                else -> stringResource(R.string.no_type_sessions, selectedTypeFilter?.displayName.orEmpty())
+                                else -> stringResource(R.string.no_type_sessions, selectedTypeFilter?.displayName.orEmpty().localized())
                             },
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -277,7 +278,7 @@ fun HistoryScreen(
                         horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
                         ScoreTier.entries.forEach { tier ->
-                            ColorLegendItem(color = scoreColor(tier.minScore), label = tier.label)
+                            ColorLegendItem(color = scoreColor(tier.minScore), label = tier.localizedLabel())
                         }
                     }
                 }
@@ -517,7 +518,7 @@ private fun SessionRow(
                     )
                     if (session.sessionType != SessionType.MAIN_SLEEP) {
                         Text(
-                            text = session.sessionType.displayName,
+                            text = session.sessionType.displayName.localized(),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )

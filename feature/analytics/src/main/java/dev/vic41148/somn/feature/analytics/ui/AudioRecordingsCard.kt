@@ -345,7 +345,7 @@ private fun NowPlayingCard(
             }
             is ClipPlayback.Failed -> {
                 Text(
-                    text = playback.message,
+                    text = playback.message.localized(),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error
                 )

@@ -141,8 +141,9 @@ fun HomeScreen(
     val correlationReport by habitViewModel.correlationReport.collectAsState()
     // R5: luteal coaching + widened debt hint inside the cycle's luteal window.
     val cycleCoaching by viewModel.cycleCoaching.collectAsState()
+    val cycleCoachingText = cycleCoaching?.localized()
     val lutealExtra by viewModel.lutealExtraMinutes.collectAsState()
-    val outlook = remember(locale, readiness, sleepDebt, correlationReport, recoveryPlan, restMode, cycleCoaching, lutealExtra, readinessActivity) {
+    val outlook = remember(locale, readiness, sleepDebt, correlationReport, recoveryPlan, restMode, cycleCoachingText, lutealExtra, readinessActivity) {
         val topInsight = correlationReport?.availableCorrelations
             ?.maxByOrNull { kotlin.math.abs(it.correlation) }?.insightFor(locale)
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
@@ -154,7 +155,7 @@ fun HomeScreen(
             recoveryMinutesHint = if (baseHint != null) baseHint + lutealExtra else null,
             isMorning = hour in 4..16,
             restMode = restMode,
-            cycleCoaching = cycleCoaching,
+            cycleCoaching = cycleCoachingText,
             activity = readinessActivity,
             locale = locale
         )
@@ -313,7 +314,7 @@ fun HomeScreen(
                 title = "Session Type".localized(),
                 icon = Icons.Default.Nightlight,
                 iconColor = MaterialTheme.colorScheme.primary,
-                options = dev.vic41148.somn.core.domain.model.SessionType.entries.map { it.displayName },
+                options = dev.vic41148.somn.core.domain.model.SessionType.entries.map { it.displayName.localized() },
                 selectedIndex = dev.vic41148.somn.core.domain.model.SessionType.entries.indexOf(selectedSessionType),
                 onSelect = {
                     selectedSessionType = dev.vic41148.somn.core.domain.model.SessionType.entries[it]
@@ -508,7 +509,7 @@ fun HomeScreen(
                     lastScore?.let { score ->
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = score.explanation,
+                            text = score.explanationFor(locale),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -961,7 +962,7 @@ private fun SleepDebtHomeCard(debt: SleepDebt, tip: String?, onClick: () -> Unit
                 val h = debt.totalDebtMinutes / 60
                 val m = debt.totalDebtMinutes % 60
                 val debtStr = when {
-                    debt.totalDebtMinutes == 0 -> "None".localized()
+                    debt.totalDebtMinutes == 0 -> debtLevelLabel(DebtLevel.NONE)
                     else -> trackingDuration(h * 60 + m)
                 }
                 Text(
@@ -971,7 +972,14 @@ private fun SleepDebtHomeCard(debt: SleepDebt, tip: String?, onClick: () -> Unit
                     color = levelColor
                 )
                 Text(
-                    text = "${debt.trend.glyph} ${debt.trend.displayName.localized()}  •  ${debt.level.displayName.localized()}",
+                    // The headline already says "no deficit", so the caption only repeats
+                    // the severity when there is one.
+                    text = buildString {
+                        append(debt.trend.glyph).append(' ').append(debt.trend.displayName.localized())
+                        if (debt.level != DebtLevel.NONE) {
+                            append("  •  ").append(debtLevelLabel(debt.level).lowercaseFirst())
+                        }
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1006,3 +1014,15 @@ private fun SleepDebtHomeCard(debt: SleepDebt, tip: String?, onClick: () -> Unit
 private fun trackingDuration(minutes: Int): String =
     if (minutes >= 60) stringResource(R.string.tracking_home_duration_hr, minutes / 60, minutes % 60)
     else stringResource(R.string.tracking_home_duration_min, minutes)
+
+// Debt severity reads as a short noun phrase under the trend arrow ("Стабильно · Нет
+// дефицита") instead of the bare enum label, which used to render as "Стабилен · Нет".
+@Composable
+private fun debtLevelLabel(level: DebtLevel): String = stringResource(
+    when (level) {
+        DebtLevel.NONE -> R.string.tracking_home_debt_none
+        DebtLevel.MILD -> R.string.tracking_home_debt_mild
+        DebtLevel.MODERATE -> R.string.tracking_home_debt_moderate
+        DebtLevel.SEVERE -> R.string.tracking_home_debt_severe
+    }
+)

@@ -3,10 +3,22 @@ package dev.vic41148.somn.feature.onboarding.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.intl.Locale
 
+/** Russian values after a colon start lowercase: "Ваш хронотип: определённо сова". */
+internal fun String.lowercaseFirst(): String =
+    replaceFirstChar { if (it.isUpperCase()) it.lowercaseChar() else it }
+
 @Composable
 internal fun String.localized(): String {
     if (Locale.current.language != "ru") return this
-    return russian[this] ?: this
+    russian[this]?.let { return it }
+    // Values assembled in code rather than resource placeholders.
+    if (startsWith("Cycle length: ")) {
+        return "Длина цикла: " + removePrefix("Cycle length: ").replace(" days", " дн.")
+    }
+    Regex("""^Age (\d+): we will calibrate your targets for this age group\.$""").find(this)?.let {
+        return "Возраст ${it.groupValues[1]}. Мы настроим цели сна для этой возрастной группы."
+    }
+    return this
 }
 
 private val russian = mapOf(
@@ -21,7 +33,7 @@ private val russian = mapOf(
     "Which trimester?" to "Какой триместр?",
     "Neurodivergent sleep" to "Сон при нейроотличиях",
     "ADHD mode" to "Режим СДВГ",
-    "Autism / sensory-sensitive mode" to "Режим аутизма / сенсорной чувствительности",
+    "Autism / sensory-sensitive mode" to "Режим при РАС / сенсорной чувствительности",
     "Sleep goal" to "Цель по сну",
     "per night" to "за ночь",
     "Somn" to "Somn",
@@ -35,11 +47,20 @@ private val russian = mapOf(
     "Prefer not to say" to "Не указывать",
     "Default" to "По умолчанию",
     "Cycling" to "Менструальный цикл",
+    "Menstrual Cycling" to "Менструальный цикл",
     "Pregnant" to "Беременность",
     "Postpartum" to "Послеродовой период",
     "Perimenopause" to "Перименопауза",
     "Menopause" to "Менопауза",
     "Post-menopause" to "Постменопауза",
+    "Post-Menopause" to "Постменопауза",
+    "Standard sleep tracking" to "Стандартное отслеживание сна",
+    "Active menstrual cycle tracking with phase-aware scoring" to "Отслеживание цикла с оценкой по фазам",
+    "Trimester-aware scoring and safe sleep guidance" to "Оценка с учётом триместра и безопасные рекомендации",
+    "Fragmentation-focused tracking with PPD risk monitoring" to "Контроль фрагментации сна и риска послеродовой депрессии",
+    "Vasomotor event detection and REM disruption alerts" to "Выявление приливов и предупреждения о нарушениях БДГ",
+    "Temperature spike flagging and adjusted scoring" to "Отслеживание скачков температуры и скорректированная оценка",
+    "Age-calibrated scoring with hormonal context" to "Оценка с учётом возраста и гормонального фона",
     "When did your last period start?" to "Когда началась последняя менструация?",
     "Select your birth date" to "Выберите дату рождения",
     "This enables hormonal context for your sleep. For example, menstrual cycles directly alter sleep architecture, so we can adjust your scores accordingly." to "Это позволяет учитывать гормональные факторы сна. Например, менструальный цикл напрямую влияет на структуру сна, поэтому мы можем точнее рассчитывать показатели.",

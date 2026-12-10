@@ -739,7 +739,7 @@ fun SettingsScreen(
             SettingCategory(title = "Appearance", forceExpand = searchQuery.isNotBlank()) {
 
             // Appearance (THEME-01)
-            if (showAppearance) SettingSection(title = "Appearance") {
+            if (showAppearance) SettingSection(title = "Interface") {
                     Text(
                         text = stringResource(dev.vic41148.somn.feature.settings.R.string.language),
                         style = MaterialTheme.typography.titleSmall,
@@ -790,7 +790,7 @@ fun SettingsScreen(
                                     index = index,
                                     count = themeOptions.size
                                 ),
-                                label = { Text(mode.displayName) }
+                                label = { Text(themeLabel(mode)) }
                             )
                         }
                     }
@@ -1805,6 +1805,17 @@ private val HapticsIntensity.label: String
         HapticsIntensity.STANDARD -> "Standard"
         HapticsIntensity.STRONG -> "Strong"
     }
+
+// Theme labels come from resources, not the shared string map: "Light" is both a theme
+// and a haptics intensity, and the map could only hold one of the two readings.
+@Composable
+private fun themeLabel(mode: ThemeMode): String = stringResource(
+    when (mode) {
+        ThemeMode.SYSTEM -> dev.vic41148.somn.feature.settings.R.string.theme_system
+        ThemeMode.LIGHT -> dev.vic41148.somn.feature.settings.R.string.theme_light
+        ThemeMode.DARK -> dev.vic41148.somn.feature.settings.R.string.theme_dark
+    }
+)
 
 // Oversleep pill labels: compact enough to stay single-line inside a six-way split on a 411dp
 // screen, but with units so the row reads like the battery one yet stays self-explanatory.

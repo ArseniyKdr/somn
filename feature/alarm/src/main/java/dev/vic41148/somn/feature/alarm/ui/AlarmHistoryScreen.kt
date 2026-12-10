@@ -179,12 +179,12 @@ private fun SummaryCard(missedThisWeek: Int) {
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
-                    text = if (missedThisWeek == 1)
+                    text = (if (missedThisWeek == 1)
                         "1 missed alarm this week"
                     else if (missedThisWeek > 0)
                         "$missedThisWeek missed alarms this week"
                     else
-                        "No missed alarms this week",
+                        "No missed alarms this week").localized(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = if (missedThisWeek > 0)
@@ -239,7 +239,7 @@ private fun AlarmEventRow(event: AlarmEvent) {
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = event.type.displayName,
+                contentDescription = event.type.displayName.localized(),
                 tint = tint,
                 modifier = Modifier.size(28.dp)
             )
@@ -251,7 +251,7 @@ private fun AlarmEventRow(event: AlarmEvent) {
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = event.type.displayName,
+                    text = event.type.displayName.localized(),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

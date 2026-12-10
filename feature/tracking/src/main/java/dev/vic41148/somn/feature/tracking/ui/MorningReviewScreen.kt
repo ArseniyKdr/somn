@@ -36,7 +36,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -49,6 +51,7 @@ import dev.vic41148.somn.core.ui.components.MetricChip
 import dev.vic41148.somn.core.ui.components.PillRow
 import dev.vic41148.somn.core.ui.components.SleepCard
 import dev.vic41148.somn.core.ui.components.SleepScoreRing
+import dev.vic41148.somn.feature.tracking.R
 import dev.vic41148.somn.core.ui.theme.StageAwake
 import dev.vic41148.somn.core.ui.theme.StageDeep
 import dev.vic41148.somn.core.ui.theme.StageLight
@@ -125,8 +128,8 @@ fun MorningReviewScreen(
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 Text(
-                    text = "This session ran well beyond your target sleep duration. Oversleeping can " +
-                        "leave you groggy. Consider a consistent wake time even on rest days.",
+                    text = ("This session ran well beyond your target sleep duration. Oversleeping can " +
+                        "leave you groggy. Consider a consistent wake time even on rest days.").localized(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
@@ -146,7 +149,7 @@ fun MorningReviewScreen(
         // Score explanation
         lastScore?.let { score ->
             Text(
-                text = score.explanation,
+                text = score.explanationFor(LocalConfiguration.current.locales[0]),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -157,7 +160,7 @@ fun MorningReviewScreen(
 
         // Hypnogram
         if (epochs.isNotEmpty()) {
-            SleepCard(title = "Sleep Stages") {
+            SleepCard(title = "Sleep Stages".localized()) {
                 val hypnogramStages = remember(epochs) { epochs.map { it.stage } }
                 HypnogramWithTable(
                     stages = hypnogramStages,
@@ -169,10 +172,10 @@ fun MorningReviewScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
-                    ColorLegendItem(color = StageAwake, label = "Awake")
-                    ColorLegendItem(color = StageRem, label = "REM")
-                    ColorLegendItem(color = StageLight, label = "Light")
-                    ColorLegendItem(color = StageDeep, label = "Deep")
+                    ColorLegendItem(color = StageAwake, label = "Awake".localized())
+                    ColorLegendItem(color = StageRem, label = "REM".localized())
+                    ColorLegendItem(color = StageLight, label = "Light".localized())
+                    ColorLegendItem(color = StageDeep, label = "Deep".localized())
                 }
             }
         }
@@ -215,11 +218,11 @@ fun MorningReviewScreen(
         }
 
         // Key metrics
-        SleepCard(title = "Sleep Stats") {
+        SleepCard(title = "Sleep Stats".localized()) {
             PillRow {
                 val hours = session.sleepDurationMinutes / 60
                 val mins = session.sleepDurationMinutes % 60
-                MetricChip(label = "Duration".localized(), value = "${hours}h ${mins}m", modifier = Modifier.weight(1f).fillMaxHeight())
+                MetricChip(label = "Duration".localized(), value = stringResource(R.string.tracking_home_duration_hr, hours, mins), modifier = Modifier.weight(1f).fillMaxHeight())
                 MetricChip(label = "Efficiency".localized(), value = "${session.sleepEfficiency.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
             }
             Spacer(modifier = Modifier.height(8.dp))
@@ -233,7 +236,7 @@ fun MorningReviewScreen(
 
         // Audio Events
         if (audioEvents.isNotEmpty()) {
-            SleepCard(title = "Audio Events") {
+            SleepCard(title = "Audio Events".localized()) {
                 PillRow {
                     val snoreCount = audioEvents.count { it.type == AudioEventType.SNORE }
                     val coughCount = audioEvents.count { it.type == AudioEventType.COUGH }
@@ -249,7 +252,7 @@ fun MorningReviewScreen(
         // Mic off means the night was silent in the data by definition, not by reality (F9).
         // Gated on no audio events so we don't mislabel an older session that did record audio.
         if (!micGranted && audioEvents.isEmpty()) {
-            SleepCard(title = "Microphone off") {
+            SleepCard(title = "Microphone off".localized()) {
                 Text(
                     text = ("Microphone access is off, so audio events, snoring and breathing " +
                         "analysis were not recorded. Sleep stages still come from motion.").localized(),
@@ -261,7 +264,7 @@ fun MorningReviewScreen(
         }
 
         // Mood rating, one full-width radio row per mood so labels never wrap.
-        SleepCard(title = "How do you feel?") {
+        SleepCard(title = "How do you feel?".localized()) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 val moods = listOf("Exhausted" to 1, "Tired" to 2, "Okay" to 3, "Good" to 4, "Great" to 5)
                 moods.forEach { (label, value) ->

@@ -33,6 +33,10 @@
     <string name="best_score">Best score</string>
     <string name="trend">Trend</string>
     <string name="session_duration_efficiency">%1$dh %2$dm • %3$d%% efficiency</string>
+    <string name="duration_hm">%1$dh %2$dm</string>
+    <string name="onset_minutes">%1$dmin</string>
+    <string name="hrv">HRV</string>
+    <string name="spo2">SpO2</string>
     <string name="back">Back</string>
     <string name="circadian_insights">Circadian Insights</string>
     <string name="add_manual_entry_title">Add Manual Entry</string>
@@ -102,7 +106,14 @@
     <string name="weekend_midpoint">Weekend Midpoint:</string>
     <string name="difference_minutes">Difference: %1$d minutes</string>
     <string name="risk_level">Risk Level: %1$s</string>
+    <string name="risk_none">None</string>
+    <string name="risk_mild">Mild</string>
+    <string name="risk_moderate">Moderate</string>
+    <string name="risk_high">High</string>
     <string name="current_season">Current Season: %1$s</string>
     <string name="trend_value">Trend: %1$s</string>
     <string name="trend_chart_title">%1$s%2$s · %3$d nights</string>
+    <string name="deep_band_note">The shaded band shows your deep sleep target for your age (%1$s%% ± 5).</string>
+    <string name="report_nights_calibration">%1$d nights · %2$s</string>
+    <string name="circadian_progress">%1$d/%2$d alarm-free nights so far. Keep tracking. The data-driven result unlocks here.</string>
 </resources>

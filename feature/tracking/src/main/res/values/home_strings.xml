@@ -21,6 +21,10 @@
     <string name="tracking_home_baseline_pending">%1$d/3 nights, settling your baseline</string>
     <string name="tracking_home_baseline_done">Nights in your baseline: %1$d</string>
     <string name="tracking_home_debt_more">Tap for your 14-day breakdown and recovery plan →</string>
+    <string name="tracking_home_debt_none">No deficit</string>
+    <string name="tracking_home_debt_mild">Mild deficit</string>
+    <string name="tracking_home_debt_moderate">Moderate deficit</string>
+    <string name="tracking_home_debt_severe">Severe deficit</string>
     <string name="tracking_home_duration_hr">%1$dh %2$dm</string>
     <string name="tracking_home_duration_min">%1$dm</string>
 </resources>

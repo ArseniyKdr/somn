@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -67,9 +68,17 @@ fun ReportsScreen(
     var window by remember { mutableStateOf(ReportWindow.WEEK) }
     var status by remember { mutableStateOf<String?>(null) }
     var generating by remember { mutableStateOf(false) }
+    // Captured at composition: the export lambdas below are not composable and cannot
+    // read LocalConfiguration themselves.
+    val appLocale = LocalConfiguration.current.locales[0]
 
     val report = remember(sessions, window, restModeSince) {
-        buildPeriodReport(sessions, window, restModeSince)
+        buildPeriodReport(
+            sessions,
+            window,
+            restModeSince,
+            locale = appLocale
+        )
     }
 
     Scaffold(
@@ -93,7 +102,7 @@ fun ReportsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             SlidingPillSelector(
-                options = listOf("Week", "Month", "Year"),
+                options = listOf("Week", "Month", "Year").map { it.localized() },
                 selectedIndex = ReportWindow.entries.indexOf(window).coerceAtLeast(0),
                 onSelect = { window = ReportWindow.entries[it] }
             )
@@ -102,13 +111,13 @@ fun ReportsScreen(
             if (summary == null) {
                 SleepCard {
                     Text(
-                        "No nights in this period yet.",
+                        "No nights in this period yet.".localized(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        "Track sleep. Your ${window.title.lowercase()} appears here. " +
-                            "Reports stay available as long as your data does.",
+                        ("Track sleep. Your ${window.title.lowercase()} appears here. " +
+                            "Reports stay available as long as your data does.").localized(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -117,7 +126,11 @@ fun ReportsScreen(
                 SleepCard {
                     Text(report.windowLabel, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "${summary.nights} nights · ${report.calibration}",
+                        stringResource(
+                            R.string.report_nights_calibration,
+                            summary.nights,
+                            report.calibration
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -179,7 +192,8 @@ fun ReportsScreen(
                                             sessions.filter { it.isCompleted }
                                                 .map { it.id }
                                         ),
-                                        includeScores = showScores
+                                        includeScores = showScores,
+                                        locale = appLocale
                                     )
                                     withContext(Dispatchers.IO) {
                                         ReportPdfRenderer.render(
@@ -200,7 +214,7 @@ fun ReportsScreen(
                         },
                         enabled = !generating,
                         modifier = Modifier.weight(1f)
-                    ) { Text(if (generating) "Saving…" else "Save PDF") }
+                    ) { Text(if (generating) "Saving…".localized() else "Save PDF".localized()) }
                     OutlinedButton(
                         onClick = {
                             scope.launch {
@@ -211,7 +225,8 @@ fun ReportsScreen(
                                             sessions.filter { it.isCompleted }
                                                 .map { it.id }
                                         ),
-                                        includeScores = showScores
+                                        includeScores = showScores,
+                                        locale = appLocale
                                     )
                                     val file = withContext(Dispatchers.IO) {
                                         ReportPdfRenderer.render(
@@ -246,7 +261,7 @@ fun ReportsScreen(
                 }
             }
             status?.let {
-                Text(it, style = MaterialTheme.typography.bodyMedium)
+                Text(it.localized(), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

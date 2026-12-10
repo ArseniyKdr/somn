@@ -165,13 +165,13 @@ fun SessionDetailScreen(
                 val hours = session.sleepDurationMinutes / 60
                 val mins = session.sleepDurationMinutes % 60
                 PillRow {
-                    MetricChip(label = stringResource(R.string.duration), value = "${hours}h ${mins}m", modifier = Modifier.weight(1f).fillMaxHeight())
-                    MetricChip(label = stringResource(R.string.in_bed), value = "${session.timeInBedMinutes / 60}h ${session.timeInBedMinutes % 60}m", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.duration), value = stringResource(R.string.duration_hm, hours, mins), modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.in_bed), value = stringResource(R.string.duration_hm, session.timeInBedMinutes / 60, session.timeInBedMinutes % 60), modifier = Modifier.weight(1f).fillMaxHeight())
                     MetricChip(label = stringResource(R.string.efficiency), value = "${session.sleepEfficiency.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 PillRow {
-                    MetricChip(label = stringResource(R.string.onset), value = "${session.sleepOnsetMinutes}min", modifier = Modifier.weight(1f).fillMaxHeight())
+                    MetricChip(label = stringResource(R.string.onset), value = stringResource(R.string.onset_minutes, session.sleepOnsetMinutes), modifier = Modifier.weight(1f).fillMaxHeight())
                     MetricChip(label = stringResource(R.string.deep), value = "${session.deepSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
                     MetricChip(label = stringResource(R.string.rem), value = "${session.remSleepPercent.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
                 }
@@ -200,7 +200,7 @@ fun SessionDetailScreen(
             // Morning Mood sits with the night's headline facts, not buried
             // below the fold past the audio sections.
             if (session.moodRating > 0) {
-                val moods = listOf("", "Exhausted", "Tired", "Okay", "Good", "Great")
+                val moods = listOf("", "Exhausted", "Tired", "Okay", "Good", "Great").map { it.localized() }
                 SleepCard(title = stringResource(R.string.morning_mood)) {
                     Text(
                         text = moods.getOrElse(session.moodRating) { "" },
@@ -224,7 +224,7 @@ fun SessionDetailScreen(
                     title = stringResource(R.string.filter_event_type),
                     icon = Icons.Default.FilterList,
                     iconColor = MaterialTheme.colorScheme.primary,
-                    options = listOf("All") + AudioEventType.entries.map { it.label() },
+                    options = listOf(stringResource(R.string.all)) + AudioEventType.entries.map { it.label() },
                     selectedIndex = if (eventFilter == null) 0
                     else AudioEventType.entries.indexOf(eventFilter) + 1,
                     onSelect = {
@@ -245,7 +245,7 @@ fun SessionDetailScreen(
                         IconButton(onClick = { timelineExpanded = !timelineExpanded }) {
                             Icon(
                                 if (timelineExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                contentDescription = if (timelineExpanded) "Collapse timeline" else "Expand timeline"
+                                contentDescription = (if (timelineExpanded) "Collapse timeline" else "Expand timeline").localized()
                             )
                         }
                     }
@@ -282,7 +282,7 @@ fun SessionDetailScreen(
                     if (selected != null && selected.clipPath == null) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "No recording kept for this event.",
+                            text = "No recording kept for this event.".localized(),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -338,26 +338,26 @@ fun SessionDetailScreen(
                     SleepCard(title = stringResource(R.string.vitals) + (sourceLabel?.let { " · $it" } ?: "")) {
                         PillRow {
                             vitals.avgHeartRateBpm?.let {
-                                MetricChip(label = "Average HR", value = "${it.toInt()} bpm", modifier = Modifier.weight(1f).fillMaxHeight())
+                                MetricChip(label = stringResource(R.string.average_hr), value = "${it.toInt()} bpm", modifier = Modifier.weight(1f).fillMaxHeight())
                             }
                             vitals.restingHeartRateBpm?.let {
-                                MetricChip(label = "Resting HR", value = "${it.toInt()} bpm", modifier = Modifier.weight(1f).fillMaxHeight())
+                                MetricChip(label = stringResource(R.string.resting_hr), value = "${it.toInt()} bpm", modifier = Modifier.weight(1f).fillMaxHeight())
                             }
                             vitals.avgHeartRateVariabilityMs?.let {
-                                MetricChip(label = "HRV", value = "${it.toInt()} ms", modifier = Modifier.weight(1f).fillMaxHeight())
+                                MetricChip(label = stringResource(R.string.hrv), value = "${it.toInt()} ms", modifier = Modifier.weight(1f).fillMaxHeight())
                             }
                         }
                         if (vitals.avgSpo2Percent != null || vitals.avgSkinTemperatureCelsius != null) {
                             Spacer(modifier = Modifier.height(8.dp))
                             PillRow {
                                 vitals.avgSpo2Percent?.let {
-                                    MetricChip(label = "SpO2", value = "${it.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
+                                    MetricChip(label = stringResource(R.string.spo2), value = "${it.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
                                 }
                                 vitals.minSpo2Percent?.let {
-                                    MetricChip(label = "Min SpO2", value = "${it.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
+                                    MetricChip(label = stringResource(R.string.min_spo2), value = "${it.toInt()}%", modifier = Modifier.weight(1f).fillMaxHeight())
                                 }
                                 vitals.avgSkinTemperatureCelsius?.let {
-                                    MetricChip(label = "Skin temperature", value = "${"%.1f".format(it)}°C", modifier = Modifier.weight(1f).fillMaxHeight())
+                                    MetricChip(label = stringResource(R.string.skin_temperature), value = "${"%.1f".format(it)}°C", modifier = Modifier.weight(1f).fillMaxHeight())
                                 }
                             }
                         }
@@ -392,7 +392,7 @@ private fun SessionTagsCard(sessionId: Long, viewModel: AnalyticsViewModel) {
             IconButton(onClick = { tagsExpanded = !tagsExpanded }) {
                 Icon(
                     if (tagsExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = if (tagsExpanded) "Collapse tags" else "Expand tags"
+                    contentDescription = (if (tagsExpanded) "Collapse tags" else "Expand tags").localized()
                 )
             }
         }
@@ -415,7 +415,7 @@ private fun SessionTagsCard(sessionId: Long, viewModel: AnalyticsViewModel) {
             Column {
                 if (allTags.isEmpty()) {
                     Text(
-                        "No tags yet. They appear here after your first tagged night.",
+                        "No tags yet. They appear here after your first tagged night.".localized(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

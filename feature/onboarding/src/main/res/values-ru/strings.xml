@@ -23,7 +23,7 @@
     <string name="permission_not_granted">Разрешение «%1$s» не предоставлено</string>
     <string name="grant_permissions">Выдать разрешения</string>
     <string name="continue_action">Продолжить</string>
-    <string name="sleep_goal">Цель по длительности сна</string>
+    <string name="sleep_goal">Цель по сну</string>
     <string name="sleep_goal_description">Для вашего возраста рекомендуется %1$s. Цель можно изменить. Мы будем рассчитывать дефицит сна относительно неё.</string>
     <string name="sleep_duration_hours">%1$d ч</string>
     <string name="sleep_duration_hours_minutes">%1$d ч %2$d мин</string>

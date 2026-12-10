@@ -33,6 +33,10 @@
     <string name="best_score">Лучшая оценка</string>
     <string name="trend">Тенденция</string>
     <string name="session_duration_efficiency">%1$d ч %2$d мин • эффективность %3$d%%</string>
+    <string name="duration_hm">%1$d ч %2$d мин</string>
+    <string name="onset_minutes">%1$d мин</string>
+    <string name="hrv">ВСР</string>
+    <string name="spo2">SpO₂</string>
     <string name="back">Назад</string>
     <string name="circadian_insights">Циркадные ритмы</string>
     <string name="add_manual_entry_title">Добавить запись вручную</string>
@@ -61,7 +65,7 @@
     <string name="talking">Разговоры</string>
     <string name="average_hr">Средний пульс</string>
     <string name="resting_hr">Пульс в покое</string>
-    <string name="min_spo2">Мин. SpO2</string>
+    <string name="min_spo2">Мин. SpO₂</string>
     <string name="skin_temperature">Температура кожи</string>
     <string name="reports">Отчёты</string>
     <string name="average_score">Средняя оценка</string>
@@ -90,7 +94,7 @@
     <string name="tags">Теги</string>
     <string name="now_against_average">Сейчас относительно среднего</string>
     <string name="cycle_phase">Фаза цикла</string>
-    <string name="vitals_reading">Приложение считывает показатели здоровья</string>
+    <string name="vitals_reading">Приложение анализирует показатели здоровья</string>
     <string name="no_wearable_data">Данных с носимого устройства пока нет</string>
     <string name="chronotype_base">Основа: %1$s</string>
     <string name="chronotype_data_driven">По данным: %1$s</string>
@@ -102,7 +106,14 @@
     <string name="weekend_midpoint">Середина сна в выходные:</string>
     <string name="difference_minutes">Разница: %1$d мин</string>
     <string name="risk_level">Уровень риска: %1$s</string>
+    <string name="risk_none">Нет</string>
+    <string name="risk_mild">Низкий</string>
+    <string name="risk_moderate">Умеренный</string>
+    <string name="risk_high">Высокий</string>
     <string name="current_season">Текущий сезон: %1$s</string>
     <string name="trend_value">Тенденция: %1$s</string>
     <string name="trend_chart_title">%1$s%2$s · %3$d ночей</string>
+    <string name="deep_band_note">Заштрихованная полоса показывает цель глубокого сна для вашего возраста (%1$s%% ± 5).</string>
+    <string name="report_nights_calibration">%1$d ночей · %2$s</string>
+    <string name="circadian_progress">Ночей без будильника: %1$d из %2$d. Продолжайте отслеживание — результат по данным появится здесь.</string>
 </resources>

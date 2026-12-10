@@ -170,7 +170,7 @@ fun TrackingScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "${epochs.size} epochs recorded",
+            text = "${epochs.size} epochs recorded".localized(),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

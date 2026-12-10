@@ -245,7 +245,7 @@ private fun DebtSummaryCard(
                         .padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = level.displayName,
+                        text = level.displayName.localized(),
                         style = MaterialTheme.typography.labelMedium,
                         color = levelColor,
                         fontWeight = FontWeight.Bold
@@ -253,7 +253,7 @@ private fun DebtSummaryCard(
                 }
                 // Trend
                 Text(
-                    text = "${trend.glyph} ${trend.displayName}",
+                    text = "${trend.glyph} ${trend.displayName.localized()}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

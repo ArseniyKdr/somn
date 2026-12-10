@@ -225,7 +225,7 @@ fun AlarmEditScreen(
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                             .clip(CircleShape)
                             .clickable(
-                                onClickLabel = if (isSelected) "Remove $initial" else "Repeat on $initial",
+                                onClickLabel = (if (isSelected) "Remove $initial" else "Repeat on $initial").localized(),
                                 role = androidx.compose.ui.semantics.Role.Checkbox
                             ) {
                                 repeatDays = if (isSelected) {

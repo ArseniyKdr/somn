@@ -15,4 +15,19 @@
     <string name="sleep_score_description">Sleep score %1$d, %2$s</string>
     <string name="show_details_for">Show details for %1$s</string>
     <string name="stat_description">%1$s: %2$s%3$s</string>
+    <!-- Shared domain vocabulary. Kept here so every feature module labels the same
+         session type, sleep stage and score band identically. -->
+    <string name="score_tier_great">Great</string>
+    <string name="score_tier_good">Good</string>
+    <string name="score_tier_fair">Fair</string>
+    <string name="score_tier_poor">Poor</string>
+    <string name="stage_awake">Awake</string>
+    <string name="stage_light">Light sleep</string>
+    <string name="stage_deep">Deep sleep</string>
+    <string name="stage_rem">REM sleep</string>
+    <string name="stage_unknown">Unknown</string>
+    <string name="sleep_stages_summary">Sleep stages: %1$s</string>
+    <string name="stage_stage_minutes">%1$s, %2$d min</string>
+    <string name="duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="duration_minutes_short">%1$dm</string>
 </resources>

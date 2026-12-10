@@ -14,21 +14,27 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.platform.LocalConfiguration
 
+/**
+ * Lowercase display fallbacks for single-word settings labels that are also used as
+ * search needles. Values stay sentence-cased because a label must never start with a
+ * lowercase letter in the UI. This map is consulted only after the exact-label map, so
+ * it can never override "Tracking" / "Alarm" / "Health" style section titles.
+ */
 private val russianSearchTerms = mapOf(
-    "theme" to "тема",
-    "backup" to "резервная копия",
-    "restore" to "восстановление",
-    "export" to "экспорт",
-    "import" to "импорт",
-    "password" to "пароль",
-    "tracking" to "отслеживание",
-    "sensor" to "датчик",
-    "battery" to "батарея",
-    "alarm" to "будильник",
-    "health" to "здоровье",
-    "haptics" to "тактильная отдача",
-    "language" to "язык",
-    "updates" to "обновления"
+    "theme" to "Тема",
+    "backup" to "Резервная копия",
+    "restore" to "Восстановление",
+    "export" to "Экспорт",
+    "import" to "Импорт",
+    "password" to "Пароль",
+    "tracking" to "Отслеживание",
+    "sensor" to "Датчик",
+    "battery" to "Батарея",
+    "alarm" to "Будильник",
+    "health" to "Здоровье",
+    "haptics" to "Тактильная отдача",
+    "language" to "Язык",
+    "updates" to "Обновления"
 )
 
 /** Localizes the legacy settings UI while it is progressively moved to resource IDs. */
@@ -52,11 +58,7 @@ internal fun Text(
     onTextLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
     style: TextStyle = LocalTextStyle.current
 ) {
-    val localized = if (LocalConfiguration.current.locales[0]?.language == "ru") {
-        russianSettingsText(text)
-    } else {
-        text
-    }
+    val localized = settingsText(text)
     androidx.compose.material3.Text(
         text = localized,
         modifier = modifier,
@@ -78,37 +80,31 @@ internal fun Text(
     )
 }
 
+/** Locale-aware wrapper for call sites that render text outside the legacy [Text] helper. */
+@Composable
+internal fun settingsText(text: String): String =
+    if (LocalConfiguration.current.locales[0]?.language == "ru") russianSettingsText(text) else text
+
 internal fun russianSettingsText(text: String): String {
-    val searchTranslation = russianSearchTerms[text.lowercase()]
-    if (searchTranslation != null) return searchTranslation
-    if (text.endsWith(" hours")) return text.removeSuffix(" hours") + " ч"
-    if (text.endsWith("s to confirm")) return text.removeSuffix("s to confirm") + " с на подтверждение"
-    if (text.startsWith("Deleted after ")) return text
-        .removePrefix("Deleted after ")
-        .replace(" days", " дн.")
-        .replace(" day", " дн.")
-        .let { "Удаляется через $it" }
-    if (text.startsWith("Model download failed: ")) return "Не удалось загрузить модель: " + text.removePrefix("Model download failed: ")
-    if (text.startsWith("No settings match \"")) return "Нет настроек по запросу «" + text
-        .removePrefix("No settings match \"")
-        .removeSuffix("\".") + "»."
-    if (text.startsWith("Somn v")) return text
-    return when (text) {
+    // Exact labels win over the lowercase search needles: several section titles
+    // ("Tracking", "Alarm", "Health", "Theme") used to be intercepted by the search
+    // map and rendered with a lowercase first letter.
+    val label: String? = when (text) {
     "Settings" -> "Настройки"
     "Search settings" -> "Поиск настроек"
     "Updates" -> "Обновления"
     "Sleep" -> "Сон"
-    "Sleep Target" -> "Цель сна"
-    "Oversleep Threshold" -> "Порог пересыпания"
+    "Sleep Target" -> "Цель по сну"
+    "Oversleep Threshold" -> "Порог избытка сна"
     "Flag a session as oversleep once it runs this far beyond your target sleep hours." ->
-        "Отмечать сеанс как пересыпание, когда он превышает цель сна на это время."
+        "Отмечать сеанс как избыток сна, когда он превышает цель на это время."
     "Seasonal Analysis" -> "Сезонный анализ"
     "Seasons are detected from your timezone. If the app labels the wrong season for your location, set your hemisphere here." ->
         "Сезон определяется по вашему часовому поясу. Если приложение ошибается, выберите здесь полушарие."
-    "Wind-Down Toolkit" -> "Инструменты для расслабления"
-    "Breathing Exercise (4-7-8)" -> "Дыхательное упражнение (4-7-8)"
+    "Wind-Down Toolkit" -> "Инструменты перед сном"
+    "Breathing Exercise (4-7-8)" -> "Дыхание 4–7–8"
     "Cognitive Dump" -> "Выгрузка мыслей"
-    "ADHD Cooldown" -> "Успокоение при СДВГ"
+    "ADHD Cooldown" -> "Пауза при СДВГ"
     "Tracking" -> "Отслеживание"
     "Sensor Mode" -> "Режим датчика"
     "Accelerometer" -> "Акселерометр"
@@ -146,7 +142,7 @@ internal fun russianSettingsText(text: String): String {
     "Delete" -> "Удалить"
     "Cancel" -> "Отмена"
     "Alarm" -> "Будильник"
-    "Alarm CAPTCHA" -> "CAPTCHA будильника"
+    "Alarm CAPTCHA" -> "Капча будильника"
     "Require a task to dismiss the morning alarm." -> "Требовать задание для отключения утреннего будильника."
     "Basic Math" -> "Простая математика"
     "Physical Shake" -> "Встряхивание"
@@ -164,14 +160,14 @@ internal fun russianSettingsText(text: String): String {
     "Match My Wallpaper" -> "Подстроить под обои"
     "Morning Ready Card" -> "Карточка готовности утром"
     "Haptics" -> "Тактильная отдача"
-    "Haptic Feedback" -> "Тактильная отдача"
+    "Haptic Feedback" -> "Тактильный отклик"
     "Feel a tap for toggles, confirmations, and completed background tasks." ->
-        "Ощущайте касание при переключениях, подтверждениях и завершении фоновых задач."
+        "Лёгкое касание при переключениях, подтверждениях и завершении фоновых задач."
     "System touch feedback is off - some effects may be muted. Fix in phone settings." ->
         "Системная тактильная отдача выключена, поэтому некоторые эффекты могут быть приглушены. Измените это в настройках телефона."
     "Intensity" -> "Интенсивность"
     "Tap to feel it" -> "Нажмите, чтобы почувствовать"
-    "Light" -> "Слабая"
+    "Light" -> "Лёгкая"
     "Standard" -> "Стандартная"
     "Strong" -> "Сильная"
     "Health" -> "Здоровье"
@@ -187,8 +183,8 @@ internal fun russianSettingsText(text: String): String {
     "Review check-in" -> "Посмотреть ответы"
     "Start check-in" -> "Начать проверку"
     "Data" -> "Данные"
-    "Data Export & Backup" -> "Экспорт и резервное копирование"
-    "Backup" -> "Резервное копирование"
+    "Data Export & Backup" -> "Экспорт и копии"
+    "Backup" -> "Резервные копии"
     "Back" -> "Назад"
     "The chosen directory grants only temporary access. Pick a directory from a provider that supports persistent access" ->
         "Выбранная папка даёт только временный доступ. Выберите папку у провайдера с постоянным доступом."
@@ -287,6 +283,104 @@ internal fun russianSettingsText(text: String): String {
     "Setup QR Code" -> "Настройка QR-кода"
     "Scan the QR code you want to use for alarm dismissal. Scan something far from your bed!" ->
         "Отсканируйте QR-код, который хотите использовать для отключения будильника. Выберите что-то далеко от кровати."
-    else -> text
+    "Interface" -> "Оформление"
+    "Auto" -> "Авто"
+    "Northern" -> "Северное полушарие"
+    "Southern" -> "Южное полушарие"
+    "Menopause check-in" -> "Проверка менопаузы"
+    "How much did each symptom bother you in the last 2 weeks?" ->
+        "Насколько сильно каждый симптом беспокоил вас за последние 2 недели?"
+    "30m" -> "30 мин"
+    "1h" -> "1 ч"
+    "1h30" -> "1,5 ч"
+    "2h" -> "2 ч"
+    "2h30" -> "2,5 ч"
+    "3h" -> "3 ч"
+    "Not at all" -> "Совсем нет"
+    "A little" -> "Немного"
+    "Quite a bit" -> "Довольно сильно"
+    "A lot" -> "Сильно"
+    "Saved" -> "Сохранено"
+    "Save check-in" -> "Сохранить ответы"
+    "Check-in saved" -> "Ответы сохранены"
+    "Night sweats that wake you" -> "Ночная потливость, из-за которой вы просыпаетесь"
+    "Trouble staying asleep through the night" -> "Трудности со сном до утра"
+    "Hot flashes during the day" -> "Приливы в течение дня"
+    "Daytime fatigue despite time in bed" -> "Дневная усталость, даже если вы достаточно спали"
+    "Mood swings or irritability" -> "Перепады настроения или раздражительность"
+    "Anxiety or racing thoughts at bedtime" -> "Тревога или наплыв мыслей перед сном"
+    "Forgetfulness or brain fog" -> "Забывчивость или туман в голове"
+    "Joint aches or stiffness" -> "Боли или скованность в суставах"
+    "Heart palpitations" -> "Ощущение сердцебиения"
+    "Headaches or migraines" -> "Головные боли или мигрени"
+    "Others in the room can be heard too" -> "Другие люди в комнате тоже могут быть слышны"
+    "Sonar mode keeps the microphone on all night. It records snoring, sleep talk, and breathing, from anyone in the room, not just you. If someone shares your bed or bedroom, make sure they know recording is on before you track." ->
+        "В режиме сонара микрофон работает всю ночь. Он записывает храп, разговоры во сне и дыхание всех в комнате, а не только ваши. Если вы спите не одни, предупредите их, что идёт запись."
+    "Got it" -> "Понятно"
+    "Clear search" -> "Очистить поиск"
+    "QR scan failed" -> "Не удалось отсканировать QR-код"
+    "Camera binding failed" -> "Не удалось подключить камеру"
+    "1 session has not reached Health Connect yet - either not synced, or another app already recorded overlapping sleep for that night." ->
+        "1 сеанс ещё не передан в Health Connect: он не синхронизирован или другое приложение уже записало сон за эту ночь."
+    "Crash log" -> "Журнал сбоев"
+    "Somn keeps the last few crash reports on this device only. Copy the latest one to attach it to a bug report." ->
+        "Somn хранит последние отчёты о сбоях только на устройстве. Скопируйте последний, чтобы приложить его к сообщению об ошибке."
+    "No crash reports stored." -> "Отчётов о сбоях нет."
+    "Latest crash report copied." -> "Последний отчёт о сбое скопирован."
+    "Latest crash report exported." -> "Последний отчёт о сбое экспортирован."
+    "Copy latest crash report" -> "Скопировать последний отчёт"
+    "Export latest crash report" -> "Экспортировать последний отчёт"
+    "Minimal impact" -> "Минимальное влияние"
+    "Moderate impact" -> "Умеренное влияние"
+    "Significant impact" -> "Выраженное влияние"
+    "Low symptom load right now. Sleep dips are more likely habit or schedule than hormonal. The Patterns screen will say which." ->
+        "Сейчас симптомов мало. Провалы сна скорее связаны с привычками или режимом, чем с гормонами. Раздел закономерностей покажет, в чём причина."
+    "Enough symptoms to move sleep. Vasomotor nights (sweats, flashes) fragment sleep even when total hours look fine. Worth tracking against your efficiency trend." ->
+        "Симптомов достаточно, чтобы влиять на сон. Ночи с приливами и потоотделением прерывают сон, даже если общая длительность в норме. Стоит сопоставить это с динамикой эффективности."
+    "High symptom load. This questionnaire is wellness information, not a diagnosis. But this level is worth mentioning to a doctor, because effective treatments exist." ->
+        "Высокая выраженность симптомов. Опросник даёт информацию о самочувствии, а не диагноз. Но о таком уровне стоит рассказать врачу: эффективное лечение существует."
+    else -> null
     }
+    if (label != null) return label
+
+    if (text.endsWith(" hours")) {
+        // Russian decimals use a comma: "7.5 hours" -> "7,5 ч".
+        return text.removeSuffix(" hours").replace('.', ',') + " ч"
+    }
+    if (text.endsWith("s to confirm")) return text.removeSuffix("s to confirm") + " с на подтверждение"
+    if (text.startsWith("Deleted after ")) return text
+        .removePrefix("Deleted after ")
+        .replace(" days", " дн.")
+        .replace(" day", " дн.")
+        .let { "Удаляется через $it" }
+    if (text.startsWith("Model download failed: ")) return "Не удалось загрузить модель: " + text.removePrefix("Model download failed: ")
+    if (text.startsWith("No settings match \"")) return "Нет настроек по запросу «" + text
+        .removePrefix("No settings match \"")
+        .removeSuffix("\".") + "»."
+    if (text.startsWith("Your result: ")) {
+        // After a colon Russian labels start lowercase: "Ваш результат: выраженное влияние".
+        return "Ваш результат: " + russianSettingsText(text.removePrefix("Your result: "))
+            .replaceFirstChar { if (it.isUpperCase()) it.lowercaseChar() else it }
+    }
+    if (text.startsWith("Export failed: ")) return "Не удалось экспортировать: " + text.removePrefix("Export failed: ")
+    if (text.startsWith("Somn v")) return text
+
+    // Slider captions are assembled in code, so they need pattern rules rather than map keys.
+    Regex("""^(\d+)h (\d+)m past target$""").find(text)?.let {
+        return "${it.groupValues[1]} ч ${it.groupValues[2]} мин сверх цели"
+    }
+    Regex("""^(\d+)m past target$""").find(text)?.let {
+        return "${it.groupValues[1]} мин сверх цели"
+    }
+
+    Regex("""^(\d+) sessions have not reached Health Connect yet - either not synced, or another app already recorded overlapping sleep for that night\.$""")
+        .find(text)?.let {
+            return "${it.groupValues[1]} сеансов ещё не переданы в Health Connect: они не синхронизированы или другое приложение уже записало сон за эти ночи."
+        }
+    if (text.startsWith("Expand ")) return "Развернуть " + text.removePrefix("Expand ")
+    if (text.startsWith("Collapse ")) return "Свернуть " + text.removePrefix("Collapse ")
+
+    val searchTranslation = russianSearchTerms[text.lowercase()]
+    if (searchTranslation != null) return searchTranslation
+    return text
 }

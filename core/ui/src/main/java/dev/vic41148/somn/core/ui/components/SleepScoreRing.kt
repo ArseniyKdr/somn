@@ -58,10 +58,11 @@ fun SleepScoreRing(
     LaunchedEffect(score) {
         targetProgress = score / 100f
     }
+    val tier = ScoreTier.of(score)
     val scoreDescription = stringResource(
         R.string.sleep_score_description,
         score,
-        ScoreTier.of(score).label
+        tier.localizedLabel()
     )
 
     Box(
@@ -107,7 +108,7 @@ fun SleepScoreRing(
                     color = animatedColor
                 )
                 Text(
-                    text = ScoreTier.of(score).label,
+                    text = tier.localizedLabel(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

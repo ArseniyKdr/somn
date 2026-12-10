@@ -56,6 +56,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -264,7 +265,17 @@ fun SomnBottomBar(
                             tint = tint,
                             modifier = Modifier.size(iconSizeAnim),
                         )
-                        Text(text = label, fontSize = 11.sp, color = tint)
+                        // One line always: the bar height is fixed, and a longer
+                        // translated label ("Будильник", "Настройки") must not wrap
+                        // into a second line and push the icon off-centre.
+                        Text(
+                            text = label,
+                            fontSize = 11.sp,
+                            color = tint,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }

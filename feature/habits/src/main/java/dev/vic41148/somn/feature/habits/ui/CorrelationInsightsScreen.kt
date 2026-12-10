@@ -300,7 +300,7 @@ private fun StrengthBadge(strength: CorrelationStrength, isPositive: Boolean) {
             .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
         Text(
-            text = strength.displayName,
+            text = strength.displayName.localized(),
             style = MaterialTheme.typography.labelSmall,
             color = textColor,
             fontWeight = FontWeight.SemiBold

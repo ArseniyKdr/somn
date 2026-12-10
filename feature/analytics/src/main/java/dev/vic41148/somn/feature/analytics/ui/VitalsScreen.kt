@@ -85,9 +85,9 @@ fun VitalsScreen(
                 }
                 flags!!.isEmpty() -> SleepCard(title = stringResource(R.string.no_wearable_data)) {
                     Text(
-                        text = "Connect a wearable in Settings through Health Connect. " +
+                        text = ("Connect a wearable in Settings through Health Connect. " +
                             "Your resting heart rate, HRV, oxygen, and skin temperature " +
-                            "appear here against your own usual range.",
+                            "appear here against your own usual range.").localized(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -102,9 +102,9 @@ fun VitalsScreen(
                         }
                     }
                     Text(
-                        text = "Ranges are your own last 14 nights. They are not population " +
+                        text = ("Ranges are your own last 14 nights. They are not population " +
                             "averages. A flag means you moved from your usual. " +
-                            "It does not mean that a number is wrong.",
+                            "It does not mean that a number is wrong.").localized(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -136,13 +136,13 @@ private fun VitalRow(flag: VitalFlag) {
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = flag.label,
+                text = flag.label.localized(),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = flag.detail,
+                text = flag.detail.localized(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
