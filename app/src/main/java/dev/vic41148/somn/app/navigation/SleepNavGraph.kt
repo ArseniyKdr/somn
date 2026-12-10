@@ -30,7 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -85,6 +85,24 @@ private val bottomNavScreens = listOf(
 )
 
 private val bottomNavRoutes = bottomNavScreens.map { it.route }.toSet()
+
+/**
+ * Switches to a top-level tab.
+ *
+ * Home is the stack root. It pops everything above itself with saveState (so other tabs
+ * keep their scroll/log state) but deliberately does NOT use restoreState: restoring a
+ * saved Home stack could bring back the screen that was just popped (e.g. Alarms opened
+ * from a Home card), which made the Home tab appear to do nothing.
+ */
+private fun NavHostController.navigateToTab(screen: Screen) {
+    navigate(screen.route) {
+        popUpTo(Screen.Home.route) { saveState = true }
+        launchSingleTop = true
+        if (screen.route != Screen.Home.route) {
+            restoreState = true
+        }
+    }
+}
 
 /** Routes where the bottom bar should be hidden. */
 private val hideNavRoutes = setOf(
@@ -240,7 +258,10 @@ fun SleepNavGraph(
                         onNavigateToDebt = { navController.navigate("sleep_debt") },
                         onNavigateToTrends = { navController.navigate("trends") },
                         onNavigateToWindDown = { navController.navigate("wind_down") },
-                        onNavigateToAlarms = { navController.navigate("alarms") }
+                        // Switch to the Alarms tab instead of pushing it on top of Home:
+                        // otherwise Home and Alarms both sit in the stack and the tab bar
+                        // could not reliably return to Home.
+                        onNavigateToAlarms = { navController.navigateToTab(Screen.Alarms) }
                     )
                     // In-app update banner (standalone channel only). Rendered as an overlay so the
                     // store channel, whose integration is a no-op composable, draws nothing here.
@@ -491,15 +512,7 @@ fun SleepNavGraph(
                 SomnBottomBar(
                     screens = bottomNavScreens,
                     selectedIndex = selectedIndex,
-                    onSelect = { screen ->
-                        navController.navigate(screen.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
+                    onSelect = { screen -> navController.navigateToTab(screen) },
                     modifier = Modifier.align(Alignment.BottomCenter)
                 )
             }
