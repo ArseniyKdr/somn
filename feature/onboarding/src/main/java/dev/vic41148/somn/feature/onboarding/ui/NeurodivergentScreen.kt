@@ -79,7 +79,7 @@ fun NeurodivergentScreen(
                 .fillMaxWidth()
                 .padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.Top
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -97,7 +97,8 @@ fun NeurodivergentScreen(
             Spacer(modifier = Modifier.width(16.dp))
             Switch(
                 checked = adhdEnabled,
-                onCheckedChange = onAdhdToggled
+                onCheckedChange = onAdhdToggled,
+                modifier = Modifier.padding(top = 2.dp)
             )
         }
 
@@ -120,7 +121,7 @@ fun NeurodivergentScreen(
                 .fillMaxWidth()
                 .padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.Top
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -138,7 +139,8 @@ fun NeurodivergentScreen(
             Spacer(modifier = Modifier.width(16.dp))
             Switch(
                 checked = asdEnabled,
-                onCheckedChange = onAsdToggled
+                onCheckedChange = onAsdToggled,
+                modifier = Modifier.padding(top = 2.dp)
             )
         }
 
