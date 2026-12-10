@@ -70,16 +70,18 @@ import androidx.graphics.shapes.RoundedPolygon
 import kotlin.math.roundToInt
 import kotlinx.coroutines.withTimeoutOrNull
 
+/** Hold time before the dock bubble appears. Shorter than the platform long-press (500 ms). */
+private const val DOCK_LONG_PRESS_MS = 350L
+
 /**
- * Floating dock bar. At rest it's a flat pill with the selected tab tinted,
- * press or drag and a bubble rises above the tab under your finger, carrying
- * its icon, then settles back on release.
+ * Floating dock bar. At rest it's a flat pill with the selected tab tinted.
  *
- * One gesture loop selects on first touch and keeps selecting across tab
- * boundaries while dragging, so taps and drags always navigate. Spatial motion
- * (position, scale) shares one motionScheme spring, color/alpha share the
- * effects spec. The pill stays flat (no notch), the bubble shadow carries the
- * elevation and its shape morphs circle -> squircle under press.
+ * A short tap commits the tab on release, with no bubble, so the screen never
+ * starts navigating under the finger. Holding for [DOCK_LONG_PRESS_MS] raises
+ * the bubble over the tab under the finger; dragging then previews tabs and the
+ * release commits one. Spatial motion (position, scale) shares one motionScheme
+ * spring, color/alpha share the effects spec. The pill stays flat (no notch),
+ * the bubble shadow carries the elevation and its shape morphs circle -> squircle.
  */
 @Composable
 fun SomnBottomBar(
@@ -194,7 +196,7 @@ fun SomnBottomBar(
                         // start navigation while the finger is still down, which is
                         // what made short tab taps look like a flicker. Sub-slop
                         // jitter is ignored so holding still actually works.
-                        val deadline = SystemClock.uptimeMillis() + viewConfiguration.longPressTimeoutMillis
+                        val deadline = SystemClock.uptimeMillis() + DOCK_LONG_PRESS_MS
                         while (true) {
                             val remaining = deadline - SystemClock.uptimeMillis()
                             if (remaining <= 0) {
